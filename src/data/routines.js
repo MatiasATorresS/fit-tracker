@@ -8,11 +8,21 @@ export const ROUTINES = [
     id: 'FB',
     name: 'Full Body',
     title: 'Cuerpo completo',
-    subtitle: 'Rutina principal · 3 veces por semana',
+    subtitle: 'Rutina principal · Lunes, miércoles y viernes',
     description:
-      'La misma sesión de cuerpo completo para repetir en días no consecutivos (por ejemplo, lunes, miércoles y viernes). Trabaja cuádriceps, isquiotibiales y glúteos, pecho, espalda, hombros, bíceps, tríceps, pantorrillas y abdomen. Empieza con 1–2 series por ejercicio y cargas manejables; la app sumará repeticiones y peso según tu rendimiento real.',
-    estimatedMin: 45,
-    exerciseIds: ['goblet-squat', 'db-floor-press', 'db-one-arm-row', 'db-rdl', 'db-ohp', 'db-alt-curl', 'calf-raise', 'dead-bug']
+      'Sesión de cuerpo completo de 9 ejercicios para repetir en días no consecutivos (lunes, miércoles y viernes, 45–60 min). Montaje inicial: dos mancuernas con 1,5 kg por lado (3 kg en discos + barra). Los discos de 2 kg quedan reservados para la progresión (4 kg en discos por mancuerna). Durante la primera semana realiza 2 sesiones y desde la segunda pasa a 3 si te recuperas bien.',
+    estimatedMin: 50,
+    exerciseIds: [
+      'goblet-squat',
+      'db-floor-press',
+      'db-one-arm-row',
+      'db-rdl',
+      'reverse-lunge',
+      'db-ohp',
+      'db-alt-curl',
+      'calf-raise',
+      'dead-bug'
+    ]
   },
   {
     id: 'A',
@@ -83,8 +93,8 @@ export const WARMUP = [
 ]
 
 export const PROGRAM = [
-  { week: 1, days: 2, goal: 'Aprender los movimientos' },
-  { week: 2, days: 2, goal: 'Mejorar la técnica' },
+  { week: 1, days: 2, goal: 'Aprender los movimientos (2 sesiones)' },
+  { week: 2, days: 3, goal: 'Pasar a 3 días si te recuperas bien' },
   { week: 3, days: 3, goal: 'Adaptarse al volumen' },
   { week: 4, days: 3, goal: 'Mejorar repeticiones' },
   { week: 5, days: 3, goal: 'Progresar gradualmente' },

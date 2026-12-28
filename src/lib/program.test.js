@@ -8,9 +8,9 @@ describe('programa de 6 semanas', () => {
     expect(getProgramWeek([])).toMatchObject({ week: 1, days: 2 })
   })
 
-  it('pasa a 3 días desde la tercera semana', () => {
-    expect(getProgramWeek(first, new Date(2027, 0, 17))).toMatchObject({ week: 2, days: 2 })
-    expect(getProgramWeek(first, new Date(2027, 0, 18))).toMatchObject({ week: 3, days: 3 })
+  it('pasa a 3 días desde la segunda semana', () => {
+    expect(getProgramWeek(first, new Date(2027, 0, 10))).toMatchObject({ week: 1, days: 2 })
+    expect(getProgramWeek(first, new Date(2027, 0, 11))).toMatchObject({ week: 2, days: 3 })
   })
 
   it('marca el programa como terminado después de la semana 6', () => {

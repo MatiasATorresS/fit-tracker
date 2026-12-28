@@ -36,7 +36,7 @@ describe('getMaxWeight y carga inicial', () => {
   it('usa el límite por mancuerna, barra, kettlebell y 0 para peso corporal', () => {
     expect(getMaxWeight(getExercise('db-ohp'), DEFAULT_LIMITS)).toBe(7.5)
     expect(getMaxWeight(getExercise('barbell-squat'), DEFAULT_LIMITS)).toBe(15)
-    expect(getMaxWeight(getExercise('goblet-squat'), DEFAULT_LIMITS)).toBe(15)
+    expect(getMaxWeight(getExercise('goblet-squat'), DEFAULT_LIMITS)).toBe(7.5)
     expect(getMaxWeight(getExercise('pushups'), DEFAULT_LIMITS)).toBe(0)
   })
 
@@ -49,11 +49,11 @@ describe('getMaxWeight y carga inicial', () => {
 })
 
 describe('progresión con cargas', () => {
-  it('sin historial recomienda empezar suave con 2 series', () => {
+  it('sin historial recomienda empezar suave con 1 serie', () => {
     const result = getProgression('db-ohp', [], DEFAULT_LIMITS)
     expect(result.status).toBe('start')
     expect(result.suggestedWeight).toBe(3)
-    expect(result.suggestedSets).toBe(2)
+    expect(result.suggestedSets).toBe(1)
   })
 
   it('mantiene el peso mientras no se llega al tope de repeticiones', () => {
@@ -97,7 +97,7 @@ describe('progresión con cargas', () => {
     const result = getProgression('db-ohp', sessions, DEFAULT_LIMITS)
     expect(result.status).toBe('increase')
     expect(result.suggestedWeight).toBe(4 + INCREASE_STEP)
-    expect(result.suggestedSets).toBe(2)
+    expect(result.suggestedSets).toBe(1)
     expect(result.streak).toBe(2)
   })
 
@@ -134,7 +134,7 @@ describe('progresión con cargas', () => {
     ]
     const result = getProgression('db-ohp', sessions, DEFAULT_LIMITS)
     expect(result.suggestedWeight).toBe(7.5)
-    expect(result.suggestedSets).toBe(2)
+    expect(result.suggestedSets).toBe(1)
     expect(result.streak).toBe(2)
   })
 
@@ -232,10 +232,7 @@ describe('createActiveSession', () => {
     expect(active.routineId).toBe('A')
     expect(active.exercises).toHaveLength(routine.exerciseIds.length)
     const press = active.exercises.find((entry) => entry.exerciseId === 'db-ohp')
-    expect(press.sets).toEqual([
-      { weight: 3, reps: 8, done: false },
-      { weight: 3, reps: 8, done: false }
-    ])
+    expect(press.sets).toEqual([{ weight: 3, reps: 8, done: false }])
     const plank = active.exercises.find((entry) => entry.exerciseId === 'plank')
     expect(plank.sets[0]).toEqual({ weight: 0, reps: 20, done: false })
     expect(active.rest).toBeNull()
@@ -255,8 +252,8 @@ describe('createActiveSession', () => {
     const sessions = [session({ sets: perfect, date: at(5) }), session({ sets: perfect, date: at(7) })]
     const active = createActiveSession(ROUTINE_MAP.A, sessions, DEFAULT_LIMITS, at(9, 18))
     const press = active.exercises.find((entry) => entry.exerciseId === 'db-ohp')
-    expect(press.sets.map((set) => set.weight)).toEqual([5.5, 5.5])
-    expect(press.sets.map((set) => set.reps)).toEqual([8, 8])
+    expect(press.sets.map((set) => set.weight)).toEqual([5.5])
+    expect(press.sets.map((set) => set.reps)).toEqual([8])
   })
 
   it('en el techo de peso añade la serie extra con el mínimo de repeticiones', () => {
@@ -268,12 +265,13 @@ describe('createActiveSession', () => {
     expect(press.sets[3]).toEqual({ weight: 7.5, reps: 8, done: false })
   })
 
-  it('la rutina Full Body arranca con 2 series por ejercicio (1 en el curl)', () => {
+  it('la rutina Full Body arranca con 9 ejercicios y las series objetivo (1 en zancadas, press de hombros y curl)', () => {
     const active = createActiveSession(ROUTINE_MAP.FB, [], DEFAULT_LIMITS, at(5, 18))
     expect(active.routineId).toBe('FB')
-    expect(active.exercises).toHaveLength(8)
+    expect(active.exercises).toHaveLength(9)
+    const oneSetIds = new Set(['reverse-lunge', 'db-ohp', 'db-alt-curl'])
     for (const entry of active.exercises) {
-      expect(entry.sets).toHaveLength(entry.exerciseId === 'db-alt-curl' ? 1 : 2)
+      expect(entry.sets).toHaveLength(oneSetIds.has(entry.exerciseId) ? 1 : 2)
       expect(entry.sets.every((set) => set.done === false)).toBe(true)
     }
   })

@@ -1,4 +1,4 @@
-﻿export const EQUIPMENT = {
+export const EQUIPMENT = {
   dumbbells: { label: 'Mancuernas', plural: 'mancuernas' },
   barbell: { label: 'Barra', plural: 'barra' },
   kettlebell: { label: 'Kettlebell', plural: 'kettlebell' },
@@ -41,33 +41,33 @@ export const LOAD_TYPES = {
 export const EXERCISES = [
   {
     id: 'goblet-squat',
-    name: 'Sentadilla goblet con kettlebell',
+    name: 'Sentadilla goblet',
     primary: 'quads',
     secondary: ['glutes', 'core'],
-    equipment: 'kettlebell',
-    loadType: 'total',
+    equipment: 'dumbbells',
+    loadType: 'single',
     art: 'goblet-squat',
     level: 'Principiante',
     summary:
-      'Una sentadilla profunda y estable. Sujetar el peso al pecho te ayuda a mantener el torso erguido y a aprender el patrón antes de pasar a la barra.',
+      'Una sentadilla profunda y estable. Sostén una mancuerna (3 kg en discos + barra) con ambas manos frente al pecho; baja controladamente y vuelve a subir.',
     steps: [
       'De pie, pies algo más separados que los hombros y puntas ligeramente hacia fuera.',
-      'Sujeta la kettlebell pegada al pecho con ambas manos, codos apuntando hacia abajo.',
+      'Sujeta la mancuerna pegada al pecho con ambas manos, codos apuntando hacia abajo.',
       'Inhala, lleva la cadera atrás y flexiona las rodillas como si fueras a sentarte en una silla.',
       'Baja hasta donde puedas mantener la espalda recta y los talones en el suelo.',
       'Empuja el suelo con toda la planta, exhala y sube apretando glúteos y abdomen.'
     ],
     tips: [
       'Mantén el pecho alto y la mirada al frente o ligeramente abajo.',
-      'Si la sentadilla con kettlebell es muy exigente, empieza con la sentadilla a peso corporal.',
+      'Si la sentadilla con mancuerna es muy exigente, empieza con la sentadilla a peso corporal.',
       'Sube el peso solo cuando completes todas las series con el rango alto de repeticiones y técnica limpia.'
     ],
     mistakes: [
       'Que las rodillas se vayan hacia dentro al subir.',
       'Levantar los talones o redondear la espalda baja.',
-      'Separar la kettlebell del pecho y cargar la zona lumbar.'
+      'Separar la mancuerna del pecho y cargar la zona lumbar.'
     ],
-    target: { sets: 2, repsMin: 10, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 10, repsMax: 12, restSec: 120, unit: 'reps' }
   },
   {
     id: 'pushups',
@@ -102,7 +102,7 @@ export const EXERCISES = [
   },
   {
     id: 'db-rdl',
-    name: 'Peso muerto rumano con mancuernas',
+    name: 'Peso muerto rumano',
     primary: 'hamstrings',
     secondary: ['glutes', 'back', 'core'],
     equipment: 'dumbbells',
@@ -110,7 +110,7 @@ export const EXERCISES = [
     art: 'db-rdl',
     level: 'Principiante',
     summary:
-      'Una bisagra de cadera que fortalece la cadena posterior: isquiotibiales, glúteos y espalda. Es clave para equilibrar el trabajo de sentadillas y empujes.',
+      'Lleva la cadera hacia atrás manteniendo la espalda neutra. Baja las mancuernas cerca de tus piernas. Peso inicial: 3 kg en discos por mancuerna.',
     steps: [
       'De pie, sujeta una mancuerna en cada mano delante de los muslos, palmas hacia ti.',
       'Con las rodillas ligeramente flexionadas, lleva la cadera hacia atrás manteniendo la espalda recta.',
@@ -132,7 +132,7 @@ export const EXERCISES = [
   },
   {
     id: 'db-ohp',
-    name: 'Press militar de pie con mancuernas',
+    name: 'Press de hombros',
     primary: 'shoulders',
     secondary: ['triceps', 'core'],
     equipment: 'dumbbells',
@@ -140,7 +140,7 @@ export const EXERCISES = [
     art: 'db-ohp',
     level: 'Principiante',
     summary:
-      'Empuje vertical para desarrollar hombros y tríceps. Al hacerse de pie, también exige estabilidad al abdomen y a la zona media.',
+      'Empuja las barras desde los hombros hacia arriba sin arquear la espalda. Peso inicial: barras vacías, sin discos.',
     steps: [
       'De pie, pies a la anchura de la cadera y mancuernas a la altura de los hombros, palmas al frente.',
       'Aprieta abdomen y glúteos para evitar arquear la espalda.',
@@ -158,7 +158,7 @@ export const EXERCISES = [
       'Abrir demasiado los codos hacia los lados.',
       'Bajar el peso de golpe en lugar de controlarlo.'
     ],
-    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 1, repsMin: 8, repsMax: 12, restSec: 75, unit: 'reps' }
   },
   {
     id: 'barbell-row',
@@ -192,7 +192,7 @@ export const EXERCISES = [
   },
   {
     id: 'db-alt-curl',
-    name: 'Curl de bíceps alterno con mancuernas',
+    name: 'Curl de bíceps',
     primary: 'biceps',
     secondary: ['shoulders', 'core'],
     equipment: 'dumbbells',
@@ -200,7 +200,7 @@ export const EXERCISES = [
     art: 'alt-curl',
     level: 'Principiante',
     summary:
-      'Curl clásico que trabaja los bíceps de forma alterna. El control en la bajada es lo que más contribuye a la hipertrofia.',
+      'Flexiona los codos manteniéndolos cerca del torso. No balancees el cuerpo. Prueba primero con barras vacías; después con una mancuerna cargada de 3 kg en discos (8 repeticiones de prueba).',
     steps: [
       'De pie o sentado, una mancuerna en cada mano con los brazos extendidos y las palmas hacia delante.',
       'Sin mover los codos hacia atrás ni balancear el torso, flexiona un codo y sube la mancuerna.',
@@ -218,19 +218,19 @@ export const EXERCISES = [
       'Balancear los codos hacia delante y atrás.',
       'Hacer medias repeticiones por usar demasiado peso.'
     ],
-    target: { sets: 1, repsMin: 10, repsMax: 15, restSec: 60, unit: 'reps' }
+    target: { sets: 1, repsMin: 10, repsMax: 12, restSec: 60, unit: 'reps' }
   },
   {
     id: 'calf-raise',
-    name: 'Elevación de talones de pie',
+    name: 'Elevaciones de pantorrillas',
     primary: 'calves',
     secondary: [],
-    equipment: 'dumbbells',
-    loadType: 'per_hand',
+    equipment: 'bodyweight',
+    loadType: 'bodyweight',
     art: 'calf-raise',
     level: 'Principiante',
     summary:
-      'Trabaja los gemelos y el sóleo con un movimiento sencillo. Con poco equipo puedes conseguir un estímulo grande si controlas la subida y la bajada.',
+      'Eleva los talones, mantén brevemente la posición y baja lentamente. Se realiza sin peso.',
     steps: [
       'De pie, pies a la anchura de la cadera, con una mancuerna en cada mano (o una sola, apoyando la otra mano en la pared).',
       'Empuja el peso sobre la zona del dedo gordo y sube los talones lo más alto posible.',
@@ -282,7 +282,7 @@ export const EXERCISES = [
   },
   {
     id: 'db-floor-press',
-    name: 'Press de suelo con mancuernas',
+    name: 'Press de pecho en suelo',
     primary: 'chest',
     secondary: ['triceps', 'shoulders'],
     equipment: 'dumbbells',
@@ -290,7 +290,7 @@ export const EXERCISES = [
     art: 'floor-press',
     level: 'Principiante',
     summary:
-      'Empuje horizontal tumbado en el suelo. No necesita banco y protege los hombros al limitar la bajada de los codos.',
+      'Acuéstate boca arriba, empuja ambas mancuernas hacia arriba y baja lentamente. No necesitas banco. Peso inicial: 3 kg en discos por mancuerna.',
     steps: [
       'Túmbate boca arriba con las rodillas flexionadas y los pies apoyados.',
       'Sujeta una mancuerna en cada mano a la altura del pecho, codos a unos 45 grados del torso.',
@@ -312,7 +312,7 @@ export const EXERCISES = [
   },
   {
     id: 'db-one-arm-row',
-    name: 'Remo con mancuerna a una mano',
+    name: 'Remo a un brazo',
     primary: 'back',
     secondary: ['biceps', 'core'],
     equipment: 'dumbbells',
@@ -320,7 +320,7 @@ export const EXERCISES = [
     art: 'one-arm-row',
     level: 'Principiante',
     summary:
-      'Tracción unilateral que permite concentrarte en un lado de la espalda. La posición inclinada con una mano libre o apoyada facilita mantener la técnica.',
+      'Apoya una mano en una superficie estable y lleva la mancuerna hacia la cadera. Haz ambos lados. Peso inicial: 3 kg en discos + barra.',
     steps: [
       'Coloca una mancuerna en el suelo y adopta una posición de bisagra: pies a la anchura de la cadera, rodillas algo flexionadas y torso inclinado.',
       'Apoya la mano libre sobre una silla firme o en tu propio muslo para estabilizarte.',
@@ -373,33 +373,33 @@ export const EXERCISES = [
   },
   {
     id: 'reverse-lunge',
-    name: 'Zancadas inversas con mancuernas',
+    name: 'Zancadas hacia atrás',
     primary: 'quads',
     secondary: ['glutes', 'hamstrings', 'core'],
-    equipment: 'dumbbells',
-    loadType: 'per_hand',
+    equipment: 'bodyweight',
+    loadType: 'bodyweight',
     art: 'lunge',
     level: 'Principiante',
     summary:
-      'Trabajo unilateral de piernas que mejora fuerza y equilibrio. Dar el paso hacia atrás suele resultar más amable con las rodillas que la zancada hacia delante.',
+      'Retrocede una pierna, flexiona ambas rodillas y vuelve a subir. Puedes apoyarte en una pared para equilibrarte. Se realiza sin peso.',
     steps: [
-      'De pie, una mancuerna en cada mano a los costados y pies a la anchura de la cadera.',
+      'De pie, pies a la anchura de la cadera. Puedes apoyar una mano en la pared para equilibrarte.',
       'Da un paso amplio hacia atrás con una pierna y baja el cuerpo en vertical.',
       'La rodilla de delante queda alineada con el pie; la de atrás baja cerca del suelo.',
       'Empuja con el talón de la pierna delantera para volver a la posición inicial.',
-      'Repite con la otra pierna y alterna hasta completar las repeticiones indicadas.'
+      'Repite con la otra pierna hasta completar 8 repeticiones por pierna.'
     ],
     tips: [
       'Mira al frente y mantén el torso erguido; no des pasos laterales.',
-      'Si te cuesta equilibrarte, haz primero la versión sin mancuernas o apóyate ligeramente en la pared.',
-      'Cuenta las repeticiones totales alternando piernas, o haz todas de un lado y luego del otro.'
+      'Apóyate ligeramente en la pared si te cuesta equilibrarte.',
+      'Cuenta las repeticiones por pierna.'
     ],
     mistakes: [
       'Dar un paso demasiado corto y cargar la rodilla.',
       'Inclinar el torso hacia delante.',
       'Que la rodilla delantera se hunda hacia dentro.'
     ],
-    target: { sets: 3, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 1, repsMin: 8, repsMax: 8, restSec: 75, unit: 'reps' }
   },
   {
     id: 'barbell-ohp',
