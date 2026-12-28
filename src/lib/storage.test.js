@@ -139,4 +139,44 @@ describe('exportar e importar respaldos', () => {
     expect(result.ok).toBe(true)
     expect(result.data.sessions).toEqual([])
   })
+
+  it('incluye perfil y registro de peso, y los restaura', () => {
+    const data = createDefaultData()
+    data.profile = { ...data.profile, goal: 'strength', initialWeightKg: 50, weightKg: 51.2, weightUpdatedAt: '2026-02-01T08:00:00.000Z' }
+    data.weightLog = [{ id: 'w1', date: '2026-02-01T08:00:00.000Z', kg: 51.2 }]
+    const result = parseBackup(exportBackup(data))
+    expect(result.ok).toBe(true)
+    expect(result.data.profile.goal).toBe('strength')
+    expect(result.data.profile.weightKg).toBe(51.2)
+    expect(result.data.weightLog).toEqual(data.weightLog)
+  })
+
+  it('completa perfil y peso con valores por defecto si el respaldo es del plan anterior', () => {
+    const backup = buildBackup(createDefaultData())
+    delete backup.data.profile
+    delete backup.data.weightLog
+    const result = parseBackup(JSON.stringify(backup))
+    expect(result.ok).toBe(true)
+    expect(result.data.profile.initialWeightKg).toBe(50)
+    expect(result.data.profile.frequency).toBe(3)
+    expect(result.data.weightLog).toEqual([])
+  })
+
+  it('ignora mediciones de peso inválidas y toma la última como peso actual', () => {
+    const raw = JSON.stringify({
+      sessions: [],
+      profile: { weightKg: 999, heightCm: 'alta', frequency: 9 },
+      weightLog: [
+        { id: 'w1', date: '2026-02-01T08:00:00.000Z', kg: 50.5 },
+        { id: 'w2', date: '2026-02-08T08:00:00.000Z', kg: 51 },
+        { id: 'w3', date: '2026-02-09T08:00:00.000Z', kg: 900 }
+      ]
+    })
+    const loaded = loadData(memoryStorage({ [STORAGE_KEY]: raw }))
+    expect(loaded.weightLog.map((entry) => entry.id)).toEqual(['w1', 'w2'])
+    expect(loaded.profile.weightKg).toBe(51)
+    expect(loaded.profile.weightUpdatedAt).toBe('2026-02-08T08:00:00.000Z')
+    expect(loaded.profile.heightCm).toBe(165)
+    expect(loaded.profile.frequency).toBe(3)
+  })
 })

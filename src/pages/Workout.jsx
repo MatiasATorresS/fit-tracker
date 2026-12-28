@@ -188,7 +188,7 @@ export default function Workout() {
           <span>Pausar</span>
         </button>
         <div className="workout-top__center">
-          <span>Rutina {activeSession.routineId}</span>
+          <span>{routine.name}</span>
           <strong>{formatClock(elapsedSec)}</strong>
         </div>
         <button type="button" className="workout-top__btn workout-top__btn--finish" onClick={() => { setFinishError(''); setFinishOpen(true) }}>
@@ -406,7 +406,7 @@ export default function Workout() {
             <span className="pause-card__icon" aria-hidden="true">
               <Pause size={26} fill="currentColor" />
             </span>
-            <p className="eyebrow">Rutina {activeSession.routineId}</p>
+            <p className="eyebrow">{routine.name}</p>
             <h2 id="pause-title">Sesión en pausa</h2>
             <p className="pause-card__text">Tu progreso está guardado. El cronómetro y el descanso están detenidos.</p>
             <div className="pause-card__stats">
@@ -454,7 +454,7 @@ export default function Workout() {
         open={finishOpen}
         onClose={() => setFinishOpen(false)}
         title="¿Finalizar la sesión?"
-        eyebrow={`Rutina ${activeSession.routineId} · ${routine.title}`}
+        eyebrow={`${routine.name} · ${routine.title}`}
         footer={
           <>
             <button type="button" className="btn btn--ghost" onClick={() => setFinishOpen(false)}>

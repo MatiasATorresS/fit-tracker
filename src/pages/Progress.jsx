@@ -10,13 +10,16 @@ import {
   History,
   ListChecks,
   Play,
+  Scale,
   Target,
   TrendingUp
 } from 'lucide-react'
 import Modal from '../components/Modal.jsx'
 import { ProgressLineChart, WeeklyBarChart } from '../components/Charts.jsx'
+import { MAIN_ROUTINE_ID, getRoutine } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatDuration, formatNumber, formatShortDate, formatWeight } from '../lib/dates.js'
+import { getWeightDelta } from '../lib/profile.js'
 import { formatRest, formatSetsGrouped, formatTarget } from '../lib/format.js'
 import { getProgression } from '../lib/progression.js'
 import {
@@ -56,14 +59,16 @@ function chartValue(exercise, entry) {
 }
 
 export default function Progress() {
-  const { sessions, limits, activeSession, startSession, notify } = useApp()
+  const { sessions, limits, activeSession, profile, weightLog, startSession, notify } = useApp()
   const navigate = useNavigate()
   const [tab, setTab] = useState('resumen')
   const [chartMetric, setChartMetric] = useState('sessions')
   const [selectedExerciseId, setSelectedExerciseId] = useState(null)
+  const mainRoutine = getRoutine(MAIN_ROUTINE_ID)
+  const weightDelta = getWeightDelta(profile)
 
   const now = new Date()
-  const summary = getSummaryStats(sessions, now)
+  const summary = getSummaryStats(sessions, now, profile.frequency)
   const weekly = useMemo(() => getWeeklySeries(sessions, now, 6), [sessions, now.getTime()])
   const progressList = useMemo(() => getExerciseProgressList(sessions), [sessions])
   const records = useMemo(
@@ -79,7 +84,7 @@ export default function Progress() {
       navigate('/entrenar')
       return
     }
-    const id = startSession('A')
+    const id = startSession(MAIN_ROUTINE_ID)
     if (id) navigate('/entrenar')
   }
 
@@ -100,7 +105,7 @@ export default function Progress() {
           </p>
           <button type="button" className="btn btn--primary btn--lg" onClick={startFirstRoutine}>
             <Play size={18} fill="currentColor" aria-hidden="true" />
-            Empezar Rutina A
+            Empezar {mainRoutine?.name || 'Full Body'}
           </button>
         </div>
         <div className="info-card">
@@ -110,6 +115,16 @@ export default function Progress() {
             <p>Las series que completes con su peso y repeticiones. Todo queda en este dispositivo y puedes exportarlo desde Ajustes.</p>
           </div>
         </div>
+        <Link to="/perfil" className="alt-card profile-link-card">
+          <span className="profile-link-card__icon" aria-hidden="true">
+            <Scale size={20} />
+          </span>
+          <div className="profile-link-card__text">
+            <span className="alt-card__eyebrow">Peso corporal · {formatWeight(profile.weightKg)} kg</span>
+            <strong>Tu perfil y tu evolución de peso</strong>
+          </div>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     )
   }
@@ -210,13 +225,29 @@ export default function Progress() {
                 </button>
               </div>
             </div>
-            <WeeklyBarChart data={weekly} metric={chartMetric} />
+            <WeeklyBarChart data={weekly} metric={chartMetric} goal={summary.week.goal} />
             <p className="panel-card__note">
               {chartMetric === 'sessions'
-                ? 'Meta orientativa: 3 sesiones por semana en días no consecutivos. La constancia importa más que la perfección.'
+                ? `Meta orientativa: ${summary.week.goal} sesiones por semana de Full Body en días no consecutivos. La constancia importa más que la perfección.`
                 : 'Volumen = peso levantado × repeticiones completadas. No incluye el peso de tu cuerpo.'}
             </p>
           </section>
+
+          <Link to="/perfil" className="alt-card profile-link-card">
+            <span className="profile-link-card__icon" aria-hidden="true">
+              <Scale size={20} />
+            </span>
+            <div className="profile-link-card__text">
+              <span className="alt-card__eyebrow">
+                Peso corporal · {weightLog.length} {weightLog.length === 1 ? 'medición registrada' : 'mediciones registradas'}
+              </span>
+              <strong>
+                {formatWeight(profile.weightKg)} kg
+                {weightDelta !== 0 ? ` · ${weightDelta > 0 ? '+' : ''}${formatWeight(weightDelta)} kg desde el inicio` : ' · igual que al inicio'}
+              </strong>
+            </div>
+            <ChevronRight size={18} aria-hidden="true" />
+          </Link>
 
           <section className="section" aria-labelledby="records-title">
             <div className="section__head">
@@ -265,13 +296,15 @@ export default function Progress() {
 
       {tab === 'historial' && (
         <div role="tabpanel" id="panel-historial" aria-labelledby="tab-historial" className="tab-panel">
-          <p className="tab-panel__intro">{orderedSessions.length} sesiones guardadas. Toca una para ver el detalle de series y pesos.</p>
+          <p className="tab-panel__intro">
+            {orderedSessions.length === 1 ? '1 sesión guardada' : `${orderedSessions.length} sesiones guardadas`}. Toca una para ver el detalle de series y pesos.
+          </p>
           <div className="list-card">
             {orderedSessions.map((session) => (
               <Link key={session.id} to={`/historial/${session.id}`} className="history-row">
-                <span className={`routine-dot routine-tone--${session.routineId}`}>{session.routineId}</span>
+                <span className={`routine-dot routine-tone--${session.routineId}`}>{session.routineId === 'FB' ? 'FB' : session.routineId}</span>
                 <div className="history-row__main">
-                  <strong>Rutina {session.routineId}</strong>
+                  <strong>{getRoutine(session.routineId)?.name || `Rutina ${session.routineId}`}</strong>
                   <span>{formatShortDate(session.finishedAt)} · {formatDuration(sessionDurationSec(session))}</span>
                 </div>
                 <div className="history-row__side">
@@ -344,7 +377,7 @@ export default function Progress() {
                   <li key={entry.sessionId}>
                     <div>
                       <strong>{formatShortDate(entry.date)}</strong>
-                      <span>Rutina {entry.routineId}</span>
+                      <span>{getRoutine(entry.routineId)?.name || `Rutina ${entry.routineId}`}</span>
                     </div>
                     <p>{formatSetsGrouped(selected.exercise, entry.sets)}</p>
                   </li>

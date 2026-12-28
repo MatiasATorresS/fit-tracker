@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PWA de entrenamiento de fuerza en casa: rutinas A/B/C, registro de series, progreso y progresión conservadora.",
+  "description": "PWA de entrenamiento de fuerza en casa: rutina Full Body, perfil, peso corporal, registro de series y progresión conservadora.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

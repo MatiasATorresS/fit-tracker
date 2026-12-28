@@ -30,26 +30,26 @@ function session({ routineId = 'A', date, exerciseId = 'db-ohp', sets = [{ weigh
 
 const at = (day, hour = 10) => new Date(2026, 0, day, hour, 0, 0)
 
-describe('rotación y días de descanso', () => {
-  it('sin sesiones recomienda la Rutina A y permite entrenar', () => {
+describe('rutina principal y días de descanso', () => {
+  it('sin sesiones recomienda Full Body y permite entrenar', () => {
     const schedule = getTrainingSchedule([], at(5))
-    expect(schedule.nextRoutineId).toBe('A')
+    expect(schedule.nextRoutineId).toBe('FB')
     expect(schedule.canTrain).toBe(true)
     expect(schedule.isRestDay).toBe(false)
   })
 
-  it('rota A → B → C → A', () => {
-    expect(getNextRoutineId(null)).toBe('A')
-    expect(getNextRoutineId('A')).toBe('B')
-    expect(getNextRoutineId('B')).toBe('C')
-    expect(getNextRoutineId('C')).toBe('A')
+  it('siempre recomienda Full Body, incluso después de una rutina antigua', () => {
+    expect(getNextRoutineId(null)).toBe('FB')
+    expect(getNextRoutineId('A')).toBe('FB')
+    expect(getNextRoutineId('FB')).toBe('FB')
+    expect(getNextRoutineId('C')).toBe('FB')
   })
 
   it('el mismo día de entrenamiento indica descanso y la próxima sesión en 2 días', () => {
     const sessions = [session({ date: at(5, 10) })]
     const schedule = getTrainingSchedule(sessions, at(5, 20))
     expect(schedule.isRestDay).toBe(true)
-    expect(schedule.nextRoutineId).toBe('B')
+    expect(schedule.nextRoutineId).toBe('FB')
     expect(schedule.daysUntil).toBe(2)
     expect(schedule.nextDate.getDate()).toBe(7)
   })
@@ -62,17 +62,19 @@ describe('rotación y días de descanso', () => {
     expect(schedule.canTrain).toBe(false)
   })
 
-  it('a los dos días vuelve a permitir entrenar con la rutina siguiente', () => {
+  it('a los dos días vuelve a permitir entrenar con Full Body', () => {
     const sessions = [session({ routineId: 'C', date: at(5, 10) })]
     const schedule = getTrainingSchedule(sessions, at(7, 8))
     expect(schedule.canTrain).toBe(true)
     expect(schedule.isRestDay).toBe(false)
-    expect(schedule.nextRoutineId).toBe('A')
+    expect(schedule.nextRoutineId).toBe('FB')
   })
 
-  it('usa la sesión más reciente aunque el historial no esté ordenado', () => {
-    const sessions = [session({ routineId: 'A', date: at(1) }), session({ routineId: 'B', date: at(5) })]
-    expect(getTrainingSchedule(sessions, at(7)).nextRoutineId).toBe('C')
+  it('toma la sesión más reciente aunque el historial no esté ordenado', () => {
+    const sessions = [session({ routineId: 'FB', date: at(1) }), session({ routineId: 'FB', date: at(5) })]
+    const schedule = getTrainingSchedule(sessions, at(5, 20))
+    expect(schedule.lastSession.finishedAt).toBe(at(5).toISOString())
+    expect(schedule.daysUntil).toBe(2)
   })
 })
 
@@ -91,6 +93,11 @@ describe('estadísticas y récords', () => {
     const sessions = [session({ date: at(1, 10) }), session({ date: at(5, 10) }), session({ date: at(7, 10) })]
     expect(getWeekProgress(sessions, at(7, 20))).toEqual({ count: 2, goal: 3, remaining: 1 })
     expect(getWeekProgress(sessions, at(12, 9)).count).toBe(0)
+  })
+
+  it('la meta semanal por defecto es de 3 sesiones', () => {
+    const sessions = [session({ date: at(5, 10) })]
+    expect(getSummaryStats(sessions, at(7, 20)).week).toEqual({ count: 1, goal: 3, remaining: 2 })
   })
 
   it('resume sesiones, volumen, series y tiempo', () => {

@@ -22,13 +22,34 @@ export const LIMIT_FIELDS = [
   { key: 'kettlebell', label: 'Máximo en kettlebell', hint: 'Peso total del accesorio kettlebell.' }
 ]
 
+/** Perfil inicial orientativo; todos los campos se pueden editar en la pantalla de perfil. */
+export const DEFAULT_PROFILE = Object.freeze({
+  age: 24,
+  sex: 'male',
+  heightCm: 165,
+  goal: 'muscle',
+  frequency: 3,
+  level: 'beginner',
+  place: 'home',
+  initialWeightKg: 50,
+  weightKg: 50,
+  weightUpdatedAt: null
+})
+
+const SEX_VALUES = ['male', 'female', 'other']
+const GOAL_VALUES = ['muscle', 'strength', 'conditioning', 'maintain']
+const LEVEL_VALUES = ['beginner', 'intermediate', 'advanced']
+const PLACE_VALUES = ['home', 'gym']
+
 export function createDefaultData() {
   return {
     version: SCHEMA_VERSION,
     sessions: [],
     activeSession: null,
     limits: { ...DEFAULT_LIMITS },
-    preferences: { ...DEFAULT_PREFERENCES }
+    preferences: { ...DEFAULT_PREFERENCES },
+    profile: { ...DEFAULT_PROFILE },
+    weightLog: []
   }
 }
 
@@ -107,6 +128,42 @@ function validatePreferences(raw) {
   }
 }
 
+function isValidWeight(value) {
+  return isFiniteNumber(value) && value >= 25 && value <= 300
+}
+
+/** Normaliza un perfil: cada campo inválido cae al valor por defecto. */
+export function validateProfile(raw) {
+  const defaults = { ...DEFAULT_PROFILE }
+  if (!isObject(raw)) return defaults
+  const initialWeightKg = isValidWeight(raw.initialWeightKg) ? Math.round(raw.initialWeightKg * 10) / 10 : defaults.initialWeightKg
+  return {
+    age: Number.isInteger(raw.age) && raw.age >= 10 && raw.age <= 100 ? raw.age : defaults.age,
+    sex: SEX_VALUES.includes(raw.sex) ? raw.sex : defaults.sex,
+    heightCm: isFiniteNumber(raw.heightCm) && raw.heightCm >= 100 && raw.heightCm <= 250 ? Math.round(raw.heightCm) : defaults.heightCm,
+    goal: GOAL_VALUES.includes(raw.goal) ? raw.goal : defaults.goal,
+    frequency: raw.frequency === 4 ? 4 : defaults.frequency,
+    level: LEVEL_VALUES.includes(raw.level) ? raw.level : defaults.level,
+    place: PLACE_VALUES.includes(raw.place) ? raw.place : defaults.place,
+    initialWeightKg,
+    weightKg: isValidWeight(raw.weightKg) ? Math.round(raw.weightKg * 10) / 10 : initialWeightKg,
+    weightUpdatedAt: isIsoDate(raw.weightUpdatedAt) ? new Date(raw.weightUpdatedAt).toISOString() : null
+  }
+}
+
+function validateWeightLog(raw) {
+  if (!Array.isArray(raw)) return []
+  const entries = []
+  const ids = new Set()
+  for (const item of raw) {
+    if (!isObject(item) || typeof item.id !== 'string' || !item.id || ids.has(item.id)) continue
+    if (!isIsoDate(item.date) || !isValidWeight(item.kg)) continue
+    ids.add(item.id)
+    entries.push({ id: item.id, date: new Date(item.date).toISOString(), kg: Math.round(item.kg * 10) / 10 })
+  }
+  return entries.sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-1000)
+}
+
 export function validateActiveSession(raw) {
   if (!isObject(raw)) return null
   if (typeof raw.id !== 'string' || !raw.id) return null
@@ -152,12 +209,21 @@ export function loadData(storage) {
           .filter(Boolean)
           .filter((session, index, list) => list.findIndex((other) => other.id === session.id) === index)
       : []
+    const weightLog = validateWeightLog(parsed.weightLog)
+    const profile = validateProfile(parsed.profile)
+    const lastWeight = weightLog[weightLog.length - 1]
+    if (lastWeight) {
+      profile.weightKg = lastWeight.kg
+      profile.weightUpdatedAt = lastWeight.date
+    }
     return {
       version: SCHEMA_VERSION,
       sessions,
       activeSession: validateActiveSession(parsed.activeSession),
       limits: validateLimits(parsed.limits) || { ...defaults.limits },
-      preferences: validatePreferences(parsed.preferences) || { ...defaults.preferences }
+      preferences: validatePreferences(parsed.preferences) || { ...defaults.preferences },
+      profile,
+      weightLog
     }
   } catch {
     return createDefaultData()
@@ -181,7 +247,9 @@ export function buildBackup(data, now = new Date()) {
     data: {
       sessions: data.sessions,
       limits: data.limits,
-      preferences: data.preferences
+      preferences: data.preferences,
+      profile: data.profile,
+      weightLog: data.weightLog
     }
   }
 }
@@ -230,6 +298,14 @@ export function parseBackup(text) {
   if (!limits) return { ok: false, error: 'Los límites de peso del respaldo no son válidos.' }
   const preferences = validatePreferences(parsed.data.preferences)
   if (!preferences) return { ok: false, error: 'Las preferencias del respaldo no son válidas.' }
+  // Los respaldos del plan anterior no traen perfil ni peso: se completan con los valores por defecto.
+  const weightLog = validateWeightLog(parsed.data.weightLog)
+  const profile = validateProfile(parsed.data.profile)
+  const lastWeight = weightLog[weightLog.length - 1]
+  if (lastWeight) {
+    profile.weightKg = lastWeight.kg
+    profile.weightUpdatedAt = lastWeight.date
+  }
   return {
     ok: true,
     data: {
@@ -237,7 +313,9 @@ export function parseBackup(text) {
       sessions,
       activeSession: null,
       limits,
-      preferences
+      preferences,
+      profile,
+      weightLog
     }
   }
 }

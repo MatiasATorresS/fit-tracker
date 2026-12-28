@@ -5,6 +5,7 @@ import { AppProvider } from './context/AppContext.jsx'
 import ExerciseDetail from './pages/ExerciseDetail.jsx'
 import Home from './pages/Home.jsx'
 import Library from './pages/Library.jsx'
+import Perfil from './pages/Perfil.jsx'
 import Progress from './pages/Progress.jsx'
 import RoutineDetail from './pages/RoutineDetail.jsx'
 import Routines from './pages/Routines.jsx'
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="biblioteca/:exerciseId" element={<ExerciseDetail />} />
             <Route path="progreso" element={<Progress />} />
             <Route path="historial/:sessionId" element={<SessionDetail />} />
+            <Route path="perfil" element={<Perfil />} />
             <Route path="ajustes" element={<Settings />} />
           </Route>
           <Route path="entrenar" element={<Workout />} />

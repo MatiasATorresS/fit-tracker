@@ -1,4 +1,4 @@
-export const EQUIPMENT = {
+﻿export const EQUIPMENT = {
   dumbbells: { label: 'Mancuernas', plural: 'mancuernas' },
   barbell: { label: 'Barra', plural: 'barra' },
   kettlebell: { label: 'Kettlebell', plural: 'kettlebell' },
@@ -67,7 +67,7 @@ export const EXERCISES = [
       'Levantar los talones o redondear la espalda baja.',
       'Separar la kettlebell del pecho y cargar la zona lumbar.'
     ],
-    target: { sets: 3, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
   },
   {
     id: 'pushups',
@@ -98,7 +98,7 @@ export const EXERCISES = [
       'Bajar solo la cabeza y no el pecho.',
       'Abrir los codos en forma de T y sobrecargar los hombros.'
     ],
-    target: { sets: 3, repsMin: 6, repsMax: 12, restSec: 75, unit: 'reps' }
+    target: { sets: 2, repsMin: 6, repsMax: 12, restSec: 75, unit: 'reps' }
   },
   {
     id: 'db-rdl',
@@ -128,7 +128,7 @@ export const EXERCISES = [
       'Flexionar demasiado las rodillas y convertir el ejercicio en una sentadilla.',
       'Separar las mancuernas del cuerpo durante el descenso.'
     ],
-    target: { sets: 3, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
   },
   {
     id: 'db-ohp',
@@ -158,7 +158,7 @@ export const EXERCISES = [
       'Abrir demasiado los codos hacia los lados.',
       'Bajar el peso de golpe en lugar de controlarlo.'
     ],
-    target: { sets: 3, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
   },
   {
     id: 'barbell-row',
@@ -338,7 +338,7 @@ export const EXERCISES = [
       'Encoger el hombro hacia la oreja.',
       'Tirar con el bíceps y no llevar el codo hacia atrás.'
     ],
-    target: { sets: 3, repsMin: 10, repsMax: 12, restSec: 75, unit: 'reps' }
+    target: { sets: 2, repsMin: 10, repsMax: 12, restSec: 75, unit: 'reps' }
   },
   {
     id: 'barbell-deadlift',
@@ -459,7 +459,7 @@ export const EXERCISES = [
       'Arquear la espalda baja.',
       'Mover los hombros para ayudar a subir el peso.'
     ],
-    target: { sets: 3, repsMin: 10, repsMax: 15, restSec: 60, unit: 'reps' }
+    target: { sets: 2, repsMin: 10, repsMax: 15, restSec: 60, unit: 'reps' }
   },
   {
     id: 'barbell-curl',
@@ -762,7 +762,7 @@ export const EXERCISES = [
       'Mover brazos y piernas con impulso.',
       'Aguantar la respiración.'
     ],
-    target: { sets: 3, repsMin: 8, repsMax: 12, restSec: 60, unit: 'reps' }
+    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 60, unit: 'reps' }
   },
   {
     id: 'bodyweight-squat',

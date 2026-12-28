@@ -44,7 +44,7 @@ export default function SessionDetail() {
   function handleDelete() {
     deleteSession(session.id)
     setConfirmOpen(false)
-    notify('Sesión eliminada. El historial y la rotación se han actualizado.', 'success')
+    notify('Sesión eliminada. El historial y la próxima sesión se han actualizado.', 'success')
     navigate('/progreso', { replace: true })
   }
 
@@ -57,7 +57,7 @@ export default function SessionDetail() {
 
       <div className="page-heading">
         <p className="eyebrow">{formatDateLong(session.finishedAt)} · {formatTime(session.finishedAt)}</p>
-        <h1>Rutina {session.routineId}{routine ? ` · ${routine.title}` : ''}</h1>
+        <h1>{routine ? `${routine.name} · ${routine.title}` : `Rutina ${session.routineId}`}</h1>
       </div>
 
       <div className="stat-grid stat-grid--four">

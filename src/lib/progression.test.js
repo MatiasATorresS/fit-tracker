@@ -49,11 +49,11 @@ describe('getMaxWeight y carga inicial', () => {
 })
 
 describe('progresión con cargas', () => {
-  it('sin historial recomienda empezar suave', () => {
+  it('sin historial recomienda empezar suave con 2 series', () => {
     const result = getProgression('db-ohp', [], DEFAULT_LIMITS)
     expect(result.status).toBe('start')
     expect(result.suggestedWeight).toBe(3)
-    expect(result.suggestedSets).toBe(3)
+    expect(result.suggestedSets).toBe(2)
   })
 
   it('mantiene el peso mientras no se llega al tope de repeticiones', () => {
@@ -66,8 +66,9 @@ describe('progresión con cargas', () => {
   })
 
   it('exige completar todas las series objetivo antes de considerar éxito', () => {
-    const sessions = [session({ sets: [{ weight: 4, reps: 12 }, { weight: 4, reps: 12 }], date: at(5) })]
-    const result = getProgression('db-ohp', sessions, DEFAULT_LIMITS)
+    // El press de hombros con barra mantiene 3 series como objetivo de ejemplo.
+    const sessions = [session({ exerciseId: 'barbell-ohp', sets: [{ weight: 4, reps: 12 }, { weight: 4, reps: 12 }], date: at(5) })]
+    const result = getProgression('barbell-ohp', sessions, DEFAULT_LIMITS)
     expect(result.status).toBe('maintain')
     expect(result.headline).toContain('Completa todas las series')
     expect(result.detail).toContain('falta 1 serie')
@@ -96,7 +97,7 @@ describe('progresión con cargas', () => {
     const result = getProgression('db-ohp', sessions, DEFAULT_LIMITS)
     expect(result.status).toBe('increase')
     expect(result.suggestedWeight).toBe(4 + INCREASE_STEP)
-    expect(result.suggestedSets).toBe(3)
+    expect(result.suggestedSets).toBe(2)
     expect(result.streak).toBe(2)
   })
 
@@ -133,6 +134,16 @@ describe('progresión con cargas', () => {
     ]
     const result = getProgression('db-ohp', sessions, DEFAULT_LIMITS)
     expect(result.suggestedWeight).toBe(7.5)
+    expect(result.suggestedSets).toBe(2)
+    expect(result.streak).toBe(2)
+  })
+
+  it('en el techo de peso parte de las 2 series base hasta llegar a 4', () => {
+    const base = [{ weight: 7.5, reps: 12 }, { weight: 7.5, reps: 12 }]
+    const sessions = [session({ sets: base, date: at(5) }), session({ sets: base, date: at(7) })]
+    const result = getProgression('db-ohp', sessions, DEFAULT_LIMITS)
+    expect(result.status).toBe('increase')
+    expect(result.action).toBe('+1 serie')
     expect(result.suggestedSets).toBe(3)
   })
 
@@ -223,7 +234,6 @@ describe('createActiveSession', () => {
     const press = active.exercises.find((entry) => entry.exerciseId === 'db-ohp')
     expect(press.sets).toEqual([
       { weight: 3, reps: 8, done: false },
-      { weight: 3, reps: 8, done: false },
       { weight: 3, reps: 8, done: false }
     ])
     const plank = active.exercises.find((entry) => entry.exerciseId === 'plank')
@@ -245,8 +255,8 @@ describe('createActiveSession', () => {
     const sessions = [session({ sets: perfect, date: at(5) }), session({ sets: perfect, date: at(7) })]
     const active = createActiveSession(ROUTINE_MAP.A, sessions, DEFAULT_LIMITS, at(9, 18))
     const press = active.exercises.find((entry) => entry.exerciseId === 'db-ohp')
-    expect(press.sets.map((set) => set.weight)).toEqual([5.5, 5.5, 5.5])
-    expect(press.sets.map((set) => set.reps)).toEqual([8, 8, 8])
+    expect(press.sets.map((set) => set.weight)).toEqual([5.5, 5.5])
+    expect(press.sets.map((set) => set.reps)).toEqual([8, 8])
   })
 
   it('en el techo de peso añade la serie extra con el mínimo de repeticiones', () => {
@@ -256,5 +266,15 @@ describe('createActiveSession', () => {
     const press = active.exercises.find((entry) => entry.exerciseId === 'db-ohp')
     expect(press.sets).toHaveLength(4)
     expect(press.sets[3]).toEqual({ weight: 7.5, reps: 8, done: false })
+  })
+
+  it('la rutina Full Body arranca con 2 series por ejercicio', () => {
+    const active = createActiveSession(ROUTINE_MAP.FB, [], DEFAULT_LIMITS, at(5, 18))
+    expect(active.routineId).toBe('FB')
+    expect(active.exercises).toHaveLength(8)
+    for (const entry of active.exercises) {
+      expect(entry.sets).toHaveLength(2)
+      expect(entry.sets.every((set) => set.done === false)).toBe(true)
+    }
   })
 })

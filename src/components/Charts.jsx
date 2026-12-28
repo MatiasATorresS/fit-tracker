@@ -8,11 +8,11 @@ function compactNumber(value) {
   return formatNumber(n)
 }
 
-/** Barras por semana: sesiones (con meta 3) o volumen (kg). */
-export function WeeklyBarChart({ data, metric = 'sessions' }) {
+/** Barras por semana: sesiones (con meta semanal) o volumen (kg). */
+export function WeeklyBarChart({ data, metric = 'sessions', goal: weeklyGoal = 3 }) {
   const isSessions = metric === 'sessions'
   const values = data.map((item) => (isSessions ? item.sessions : item.volume))
-  const goal = isSessions ? 3 : 0
+  const goal = isSessions ? weeklyGoal : 0
   const maxValue = Math.max(goal || 1, ...values, 1)
   const width = 340
   const height = 172
@@ -49,7 +49,7 @@ export function WeeklyBarChart({ data, metric = 'sessions' }) {
             className="chart__goal"
           />
           <text x={width - right} y={baseline - (goal / maxValue) * plotHeight - 6} textAnchor="end" className="chart__goal-label">
-            Meta: 3 sesiones
+            Meta: {weeklyGoal} {weeklyGoal === 1 ? 'sesión' : 'sesiones'}
           </text>
         </g>
       )}

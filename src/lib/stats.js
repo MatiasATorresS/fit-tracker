@@ -1,5 +1,5 @@
 import { getExercise, MUSCLES } from '../data/exercises.js'
-import { getNextRoutineId, getRoutine } from '../data/routines.js'
+import { getNextRoutineId, getRoutine, MAIN_ROUTINE_ID } from '../data/routines.js'
 import { addDays, daysBetween, startOfDay, startOfWeek } from './dates.js'
 
 export function sortSessionsDesc(sessions) {
@@ -35,22 +35,23 @@ export function sessionDurationSec(session) {
   return Math.max(0, Math.round((new Date(session.finishedAt) - new Date(session.startedAt)) / 1000))
 }
 
-export function getSummaryStats(sessions, now = new Date()) {
+export function getSummaryStats(sessions, now = new Date(), weeklyGoal = 3) {
   const totalSessions = sessions.length
   const totalVolume = sessions.reduce((total, session) => total + sessionVolume(session), 0)
   const totalSets = sessions.reduce((total, session) => total + sessionSetCount(session), 0)
   const totalTimeSec = sessions.reduce((total, session) => total + sessionDurationSec(session), 0)
-  return { totalSessions, totalVolume, totalSets, totalTimeSec, week: getWeekProgress(sessions, now) }
+  return { totalSessions, totalVolume, totalSets, totalTimeSec, week: getWeekProgress(sessions, now, weeklyGoal) }
 }
 
-export function getWeekProgress(sessions, now = new Date()) {
+export function getWeekProgress(sessions, now = new Date(), weeklyGoal = 3) {
+  const goal = weeklyGoal === 4 ? 4 : 3
   const weekStart = startOfWeek(now)
   const weekEnd = addDays(weekStart, 7)
   const inWeek = sessions.filter((session) => {
     const date = new Date(session.finishedAt)
     return date >= weekStart && date < weekEnd
   })
-  return { count: inWeek.length, goal: 3, remaining: Math.max(0, 3 - inWeek.length) }
+  return { count: inWeek.length, goal, remaining: Math.max(0, goal - inWeek.length) }
 }
 
 /** Sesiones y volumen agrupados por semana (lunes a domingo), de más antigua a más reciente. */
@@ -83,7 +84,8 @@ export function getTrainingSchedule(sessions, now = new Date()) {
   const ordered = sortSessionsDesc(sessions)
   const last = ordered[0] || null
   const today = startOfDay(now)
-  const nextRoutineId = last ? getNextRoutineId(last.routineId) : 'A'
+  // Plan actual: una sola rutina Full Body. Las sesiones antiguas (A/B/C) no cambian la recomendación.
+  const nextRoutineId = last ? getNextRoutineId(last.routineId) : MAIN_ROUTINE_ID
 
   if (!last) {
     return {

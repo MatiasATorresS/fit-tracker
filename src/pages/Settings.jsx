@@ -195,7 +195,7 @@ export default function Settings() {
           </div>
         </div>
         <p className="panel-card__text">
-          Exporta un archivo con todo tu historial, límites y preferencias. Guárdalo en tu nube o envíatelo a ti mismo: es la forma de no perder el progreso si cambias de celular o borras los datos del navegador.
+          Exporta un archivo con todo tu historial, tu perfil, tus registros de peso, tus límites y tus preferencias. Guárdalo en tu nube o envíatelo a ti mismo: es la forma de no perder el progreso si cambias de celular o borras los datos del navegador.
         </p>
         <div className="settings-actions">
           <button type="button" className="btn btn--primary" onClick={handleExport}>
@@ -383,7 +383,7 @@ export default function Settings() {
             <h2 id="zona-peligro-title">Borrar todos los datos</h2>
           </div>
         </div>
-        <p className="panel-card__text">Elimina el historial, la sesión activa, los límites y las preferencias de este dispositivo. Exporta antes un respaldo si quieres conservarlos.</p>
+        <p className="panel-card__text">Elimina el historial, la sesión activa, tu perfil, tu registro de peso, los límites y las preferencias de este dispositivo. Exporta antes un respaldo si quieres conservarlos.</p>
         <button type="button" className="btn btn--danger-ghost" onClick={() => setResetOpen(true)}>
           <Trash2 size={17} aria-hidden="true" />
           Borrar todos mis datos
@@ -435,7 +435,7 @@ export default function Settings() {
       >
         <p className="modal-text">
           {sessions.length === 1 ? 'Se eliminará 1 sesión guardada' : `Se eliminarán ${sessions.length} sesiones guardadas`}
-          {activeSession ? ' y la sesión en curso' : ''}, además de tus límites y preferencias. Si quieres conservar tu progreso, cancela y exporta primero un respaldo.
+          {activeSession ? ' y la sesión en curso' : ''}, además de tus límites, preferencias, perfil y registro de peso. Si quieres conservar tu progreso, cancela y exporta primero un respaldo.
         </p>
       </Modal>
     </div>

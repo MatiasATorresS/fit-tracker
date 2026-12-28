@@ -6,23 +6,30 @@ PWA instalable para organizar y registrar rutinas de fuerza en casa con un set a
 
 ## Qué incluye
 
-- **Tres rutinas de cuerpo completo (A, B y C)** para entrenar en días no consecutivos. La app rota A → B → C según tu última sesión.
-- **Biblioteca con 28 ejercicios**: 24 usados en las rutinas y 4 alternativas extra. Cada uno incluye ilustración de posición inicial y final, músculos trabajados, pasos, consejos técnicos, errores frecuentes, alternativas más fáciles y tu progresión personal.
+- **Una rutina Full Body** para repetir tres veces por semana en días no consecutivos (por ejemplo, lunes, miércoles y viernes). Empieza con 2 series por ejercicio y cargas manejables; el cuarto día queda para más adelante.
+- **Perfil y peso corporal**: edad, sexo, estatura, objetivo, nivel, lugar de entrenamiento y frecuencia; registro de peso con peso inicial (50 kg), mediciones periódicas y gráfico de evolución.
+- **Biblioteca con 28 ejercicios**: 8 usados en la rutina actual y el resto como alternativas. Cada uno incluye ilustración de posición inicial y final, músculos trabajados, pasos, consejos técnicos, errores frecuentes, alternativas más fáciles y tu progresión personal.
 - **Sesión guiada**: pesos y repeticiones precargados, check por serie, añadir o quitar series, temporizador de descanso con sonido/vibración, pausa y reanudación, finalizar o descartar.
-- **Progresión conservadora**: carga inicial suave, foco en técnica y repeticiones, y subida de peso solo tras dos sesiones seguidas completando el tope en todas las series.
+- **Progresión conservadora**: carga inicial suave, foco en técnica y repeticiones, y subida de peso solo tras dos sesiones seguidas completando el tope en todas las series. Sin subidas automáticas.
 - **Historial y progreso**: últimas sesiones, estadísticas, gráfico semanal, evolución por ejercicio, récords personales y detalle de cada sesión.
-- **Respaldo local**: exportar e importar un archivo JSON con historial, límites y preferencias.
+- **Respaldo local**: exportar e importar un archivo JSON con historial, perfil, registros de peso, límites y preferencias.
 - **Ajustes**: límites de equipo, avisos del temporizador e instalación como app.
 
-## Rutinas
+## Rutina Full Body
 
-| Rutina | Enfoque | Ejercicios |
-| --- | --- | --- |
-| **A** | Empuje y cuádriceps | Sentadilla goblet, flexiones, peso muerto rumano con mancuernas, press militar, remo con barra, curl alterno, elevación de talones, plancha frontal |
-| **B** | Bisagra y tracción | Peso muerto con barra, press de suelo, remo a una mano, zancadas inversas, press de hombros con barra, extensión de tríceps, curl con barra, plancha lateral |
-| **C** | Fuerza y control | Sentadilla con barra, peso muerto rumano con kettlebell, flexiones diamante, remo a una mano con kettlebell, elevaciones laterales, curl martillo, elevación de talones a una pierna, dead bug |
+| Día | Plan |
+| --- | --- |
+| Lunes | Full Body |
+| Martes | Descanso |
+| Miércoles | Full Body |
+| Jueves | Descanso |
+| Viernes | Full Body |
+| Sábado | Descanso o actividad ligera |
+| Domingo | Descanso |
 
-La app no recomienda entrenar el mismo día ni el día siguiente al último entrenamiento. Si decides hacerlo, te avisa y te permite continuar.
+La misma sesión cada vez, con 2 series iniciales por ejercicio: sentadilla goblet con kettlebell, peso muerto rumano con mancuernas, flexiones, remo con mancuerna a una mano, press militar de pie con mancuernas, curl de bíceps alterno, extensión de tríceps sobre la cabeza y dead bug. Cubre cuádriceps, isquiotibiales y glúteos, pecho, espalda, hombros, bíceps, tríceps y abdomen.
+
+Las rutinas antiguas A, B y C se conservan internamente para poder mostrar sesiones ya registradas; la app siempre recomienda Full Body. No recomienda entrenar el mismo día ni el día siguiente al último entrenamiento: si decides hacerlo, te avisa y te permite continuar.
 
 ## Límites de equipo y progresión
 
@@ -62,7 +69,8 @@ La app se abre a pantalla completa y funciona sin conexión después de la prime
 - Si borras los datos del navegador o desinstalas la app sin exportar antes, perderás el historial.
 - Para respaldar: **Ajustes → Exportar respaldo**. Se descarga un archivo `fit-tracker-respaldo-AAAA-MM-DD.json`.
 - Para restaurar: **Ajustes → Importar respaldo**. Se valida el archivo y se pide confirmación antes de reemplazar los datos actuales. El respaldo no incluye una sesión en curso.
-- El formato del respaldo está versionado (`schemaVersion: 1`).
+- El formato del respaldo está versionado (`schemaVersion: 1`) e incluye perfil y peso corporal; los respaldos del plan anterior sin esos campos se completan con los valores por defecto.
+- El perfil y el registro de peso se pueden consultar y editar en **Perfil** (`/#/perfil`).
 
 ## Desarrollo
 
@@ -98,7 +106,7 @@ fit-tracker/
 │  ├─ context/AppContext.jsx      # estado global y acciones
 │  ├─ data/                       # ejercicios y rutinas
 │  ├─ lib/                        # progresión, estadísticas, almacenamiento y formato
-│  ├─ pages/                      # Inicio, Rutinas, Biblioteca, Progreso, Sesión, Ajustes, Entrenamiento
+│  ├─ pages/                      # Inicio, Rutinas, Biblioteca, Progreso, Perfil, Sesión, Ajustes, Entrenamiento
 │  ├─ App.jsx
 │  ├─ main.jsx
 │  └─ styles.css
@@ -127,6 +135,6 @@ La app usa rutas con hash (`/#/rutinas`) y `base: './'`, por lo que funciona en 
 
 ## Alcance
 
-Esta versión cubre el MVP con progresión y límites configurables. No incluye cuentas, sincronización en la nube, medidas corporales, modo gimnasio con máquinas ni rutinas personalizadas.
+Esta versión cubre el MVP con progresión, límites configurables, perfil y registro de peso corporal. No incluye cuentas, sincronización en la nube, otras medidas corporales, cuarto día de entrenamiento, modo gimnasio con máquinas ni rutinas personalizadas.
 
 > Fit Tracker es una herramienta de registro y organización. No sustituye el consejo de un profesional de la salud o del entrenamiento. Si sientes dolor o una molestia durante un ejercicio, detente y consúltalo.

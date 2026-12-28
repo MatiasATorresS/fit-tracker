@@ -9,24 +9,27 @@ import {
   Dumbbell,
   Flame,
   Play,
-  RotateCcw,
-  TrendingUp
+  Repeat,
+  TrendingUp,
+  UserRound
 } from 'lucide-react'
 import Modal from '../components/Modal.jsx'
-import { ROUTINES, getRoutine } from '../data/routines.js'
+import { WEEK_PLAN, getRoutine } from '../data/routines.js'
 import { getExercise } from '../data/exercises.js'
 import { useApp } from '../context/AppContext.jsx'
-import { formatDateLong, formatNumber, formatShortDate, relativeDayLabel } from '../lib/dates.js'
+import { formatDateLong, formatNumber, formatShortDate, formatWeight, relativeDayLabel } from '../lib/dates.js'
+import { GOAL_OPTIONS, getWeightDelta, optionLabel } from '../lib/profile.js'
 import { getSummaryStats, getTrainingSchedule, sessionSetCount, sessionVolume } from '../lib/stats.js'
 
 export default function Home() {
-  const { sessions, activeSession, startSession, resumeSession, notify } = useApp()
+  const { sessions, activeSession, profile, startSession, resumeSession, notify } = useApp()
   const navigate = useNavigate()
   const [skipRestOpen, setSkipRestOpen] = useState(false)
 
   const now = new Date()
   const schedule = getTrainingSchedule(sessions, now)
-  const summary = getSummaryStats(sessions, now)
+  const summary = getSummaryStats(sessions, now, profile.frequency)
+  const weightDelta = getWeightDelta(profile)
   const nextRoutine = schedule.nextRoutine
   const activeRoutine = activeSession ? getRoutine(activeSession.routineId) : null
   const weeklyPercent = Math.min(100, Math.round((summary.week.count / summary.week.goal) * 100))
@@ -69,7 +72,7 @@ export default function Home() {
             <span className="hero-card__date">Guardado en este dispositivo</span>
           </div>
           <div className="hero-card__body">
-            <p className="eyebrow">Rutina {activeRoutine.id} · {activeRoutine.subtitle}</p>
+            <p className="eyebrow">{activeRoutine.name} · {activeRoutine.subtitle}</p>
             <h2 id="active-title">{activeRoutine.title}</h2>
             <p className="hero-card__text">
               {activeDoneSets} de {activeTotalSets} series completadas. Siguiente: {activeExerciseName}.
@@ -96,12 +99,12 @@ export default function Home() {
             <p className="eyebrow">Recuperación</p>
             <h2 id="rest-title">Descansa hoy, entrena {relativeDayLabel(schedule.nextDate, now).toLowerCase()}</h2>
             <p className="hero-card__text">
-              El músculo crece cuando se recupera. Tu próxima sesión es la <strong>Rutina {nextRoutine.id}</strong> ({nextRoutine.title.toLowerCase()}) el{' '}
+              El músculo crece cuando se recupera. Tu próxima sesión es <strong>{nextRoutine.name}</strong> ({nextRoutine.title.toLowerCase()}) el{' '}
               {formatDateLong(schedule.nextDate)}.
             </p>
             <div className="hero-card__actions">
               <Link to={`/rutinas/${nextRoutine.id}`} className="btn btn--primary btn--lg">
-                Ver Rutina {nextRoutine.id}
+                Ver {nextRoutine.name}
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <button type="button" className="btn btn--ghost btn--lg" onClick={() => setSkipRestOpen(true)}>
@@ -120,7 +123,7 @@ export default function Home() {
             <span className="hero-card__date">{sessions.length === 0 ? 'Empieza hoy' : 'Hoy'}</span>
           </div>
           <div className="hero-card__body">
-            <p className="eyebrow">Rutina {nextRoutine.id} · {nextRoutine.subtitle}</p>
+            <p className="eyebrow">{nextRoutine.name} · {nextRoutine.subtitle}</p>
             <h2 id="next-title">{nextRoutine.title}</h2>
             <p className="hero-card__text">{nextRoutine.description}</p>
             <div className="meta-row">
@@ -133,13 +136,13 @@ export default function Home() {
                 ~{nextRoutine.estimatedMin} min
               </span>
               <span>
-                <RotateCcw size={15} aria-hidden="true" />
-                A → B → C
+                <Repeat size={15} aria-hidden="true" />
+                {profile.frequency} veces por semana
               </span>
             </div>
             <button type="button" className="btn btn--primary btn--lg btn--block" onClick={() => beginRoutine(nextRoutine.id)}>
               <Play size={18} fill="currentColor" aria-hidden="true" />
-              Empezar Rutina {nextRoutine.id}
+              Empezar {nextRoutine.name}
             </button>
             <Link to={`/rutinas/${nextRoutine.id}`} className="hero-card__link">
               Ver ejercicios de la rutina
@@ -193,6 +196,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="perfil-resumen-title">
+        <div className="section__head">
+          <h2 id="perfil-resumen-title">Tu perfil</h2>
+          <Link to="/perfil" className="text-link">
+            Ver perfil <ChevronRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+        <Link to="/perfil" className="alt-card profile-link-card">
+          <span className="profile-link-card__icon" aria-hidden="true">
+            <UserRound size={20} />
+          </span>
+          <div className="profile-link-card__text">
+            <span className="alt-card__eyebrow">
+              Peso actual · {weightDelta === 0 ? 'sin cambios desde el inicio' : `${weightDelta > 0 ? '+' : ''}${formatWeight(weightDelta)} kg desde el inicio`}
+            </span>
+            <strong>
+              {formatWeight(profile.weightKg)} kg · {optionLabel(GOAL_OPTIONS, profile.goal)}
+            </strong>
+          </div>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
+      </section>
+
       {sessions.length === 0 && !activeSession && (
         <section className="section" aria-labelledby="como-title">
           <div className="section__head">
@@ -203,8 +229,8 @@ export default function Home() {
               <li>
                 <span className="onboarding-list__num">1</span>
                 <div>
-                  <strong>Sigue la rotación A → B → C</strong>
-                  <p>Tres sesiones de cuerpo completo, en días no consecutivos (por ejemplo, lunes, miércoles y viernes).</p>
+                  <strong>Sigue tu rutina Full Body</strong>
+                  <p>Tres sesiones de cuerpo completo por semana, en días no consecutivos (por ejemplo, lunes, miércoles y viernes).</p>
                 </div>
               </li>
               <li>
@@ -226,33 +252,25 @@ export default function Home() {
         </section>
       )}
 
-      <section className="section" aria-labelledby="rotacion-title">
+      <section className="section" aria-labelledby="semana-title">
         <div className="section__head">
-          <h2 id="rotacion-title">Rotación de rutinas</h2>
-          <Link to="/rutinas" className="text-link">
-            Ver rutinas <ChevronRight size={15} aria-hidden="true" />
+          <h2 id="semana-title">Tu semana</h2>
+          <Link to={`/rutinas/${nextRoutine.id}`} className="text-link">
+            Ver {nextRoutine.name} <ChevronRight size={15} aria-hidden="true" />
           </Link>
         </div>
-        <div className="routine-strip">
-          {ROUTINES.map((routine) => {
-            const isNext = !activeSession && schedule.nextRoutineId === routine.id
+        <ul className="week-plan">
+          {WEEK_PLAN.map((item) => {
+            const isTraining = item.label === 'Full Body'
             return (
-              <Link
-                key={routine.id}
-                to={`/rutinas/${routine.id}`}
-                className={`routine-mini routine-tone--${routine.id} ${isNext ? 'is-next' : ''}`}
-                aria-current={isNext ? 'true' : undefined}
-              >
-                <span className="routine-mini__letter">{routine.id}</span>
-                <div>
-                  <strong>{routine.title}</strong>
-                  <span>{routine.exerciseIds.length} ejercicios · ~{routine.estimatedMin} min</span>
-                </div>
-                {isNext && <span className="routine-mini__tag">Siguiente</span>}
-              </Link>
+              <li key={item.day} className={`week-plan__row ${isTraining ? 'is-training' : ''}`}>
+                <span className="week-plan__day">{item.day}</span>
+                <span className="week-plan__label">{item.label}</span>
+              </li>
             )
           })}
-        </div>
+        </ul>
+        <p className="week-plan__note">El cuarto día es opcional y se valorará más adelante según tu recuperación. Si un día te toca descanso, la app te lo recordará.</p>
       </section>
 
       {sessions.length > 0 && (
@@ -273,7 +291,7 @@ export default function Home() {
                   <Link key={session.id} to={`/historial/${session.id}`} className="list-row">
                     <span className={`routine-dot routine-tone--${session.routineId}`}>{session.routineId}</span>
                     <div className="list-row__main">
-                      <strong>{routine?.title || `Rutina ${session.routineId}`}</strong>
+                      <strong>{routine ? `${routine.name} · ${routine.title}` : `Rutina ${session.routineId}`}</strong>
                       <span>{formatDateLong(session.finishedAt)}</span>
                     </div>
                     <div className="list-row__side">
@@ -315,7 +333,7 @@ export default function Home() {
           Lo recomendable es descansar al menos un día entre sesiones: tu cuerpo aprovecha mejor el estímulo y reduces el riesgo de lesiones.
         </p>
         <p className="modal-text">
-          Si aun así te sientes recuperado y quieres entrenar, puedes hacerlo. La próxima sesión sería la <strong>Rutina {schedule.nextRoutineId}</strong>.
+          Si aun así te sientes recuperado y quieres entrenar, puedes hacerlo. La próxima sesión sería <strong>{schedule.nextRoutine.name}</strong>.
         </p>
       </Modal>
     </div>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, Dumbbell, Info, TrendingUp, X } from 'lucide-react'
 import { EQUIPMENT, getExercise, MUSCLES } from '../data/exercises.js'
-import { getRoutine } from '../data/routines.js'
+import { ACTIVE_ROUTINES, getRoutine } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatShortDate } from '../lib/dates.js'
 import { formatRest, formatSetsGrouped, formatTarget } from '../lib/format.js'
@@ -14,7 +14,7 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
   const progression = getProgression(exercise, sessions, limits)
   const history = getExerciseHistory(sessions, exercise.id).slice(-3).reverse()
   const easier = exercise.easier ? getExercise(exercise.easier) : null
-  const routineIds = ['A', 'B', 'C'].filter((id) => getRoutine(id)?.exerciseIds.includes(exercise.id))
+  const routinesWithExercise = ACTIVE_ROUTINES.filter((routine) => routine.exerciseIds.includes(exercise.id))
   const maxWeight = getMaxWeight(exercise, limits)
 
   return (
@@ -161,7 +161,7 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
               <li key={entry.sessionId}>
                 <div>
                   <strong>{formatShortDate(entry.date)}</strong>
-                  <span>Rutina {entry.routineId}</span>
+                  <span>{getRoutine(entry.routineId)?.name || `Rutina ${entry.routineId}`}</span>
                 </div>
                 <p>{formatSetsGrouped(exercise, entry.sets)}</p>
               </li>
@@ -170,13 +170,13 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
         </section>
       )}
 
-      {routineIds.length > 0 && (
+      {routinesWithExercise.length > 0 && (
         <div className="guide__routines">
           <span className="section-label">Aparece en</span>
           <div className="badge-row">
-            {routineIds.map((id) => (
-              <Link key={id} to={`/rutinas/${id}`} className="pill" onClick={onNavigate}>
-                Rutina {id}
+            {routinesWithExercise.map((routine) => (
+              <Link key={routine.id} to={`/rutinas/${routine.id}`} className="pill" onClick={onNavigate}>
+                {routine.name}
               </Link>
             ))}
           </div>

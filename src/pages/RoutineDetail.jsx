@@ -53,11 +53,17 @@ export default function RoutineDetail() {
             {routine.id}
           </span>
           <div>
-            <p className="eyebrow">Rutina {routine.id} · {routine.subtitle}</p>
+            <p className="eyebrow">{routine.name} · {routine.subtitle}</p>
             <h1>{routine.title}</h1>
           </div>
         </div>
         <p className="routine-hero__desc">{routine.description}</p>
+        {routine.archived && (
+          <p className="routine-hero__archived">
+            <Info size={15} aria-hidden="true" />
+            Plan anterior. La rutina recomendada ahora es Full Body, 3 veces por semana.
+          </p>
+        )}
         <div className="meta-row">
           <span>
             <Dumbbell size={15} aria-hidden="true" />
@@ -74,7 +80,7 @@ export default function RoutineDetail() {
         </div>
         <button type="button" className="btn btn--primary btn--lg btn--block" onClick={start}>
           <Play size={18} fill="currentColor" aria-hidden="true" />
-          {isActive ? 'Continuar sesión' : `Empezar Rutina ${routine.id}`}
+          {isActive ? 'Continuar sesión' : `Empezar ${routine.name}`}
         </button>
       </section>
 
@@ -112,7 +118,7 @@ export default function RoutineDetail() {
         <div>
           <strong>Antes de empezar</strong>
           <p>
-            Dedica 5 minutos a mover articulaciones y hacer unas series suaves de calentamiento. En cada ejercicio, la primera serie sirve para encontrar tu peso de trabajo: si la técnica falla, baja la carga.
+            Dedica 5 minutos a mover articulaciones y hacer unas series suaves de calentamiento. Empieza con 2 series por ejercicio, cargas manejables y repeticiones controladas; no hace falta llegar al fallo en todas las series. Si la técnica falla, baja la carga.
           </p>
         </div>
       </div>
@@ -122,7 +128,7 @@ export default function RoutineDetail() {
         <div>
           <strong>Cómo progresar</strong>
           <p>
-            Completa todas las series dentro del rango de repeticiones. Cuando llegues al tope en todas durante dos sesiones seguidas, la app te propondrá subir el peso (o añadir una serie si ya estás en el límite de tu equipo).
+            Repite esta misma rutina tres veces por semana durante las primeras 4–6 semanas. Completa todas las series dentro del rango de repeticiones; cuando llegues al tope en todas durante dos sesiones seguidas, la app te propondrá subir 1,5 kg (o añadir una serie si ya estás en el límite de tu equipo).
           </p>
         </div>
       </div>

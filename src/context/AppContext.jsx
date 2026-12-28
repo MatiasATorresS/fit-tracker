@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getExercise } from '../data/exercises.js'
 import { getRoutine } from '../data/routines.js'
+import { dayKey } from '../lib/dates.js'
 import { createActiveSession, makeId } from '../lib/progression.js'
-import { createDefaultData, loadData, saveData, STORAGE_KEY } from '../lib/storage.js'
+import { createDefaultData, loadData, saveData, STORAGE_KEY, validateProfile } from '../lib/storage.js'
 
 const AppContext = createContext(null)
 
@@ -252,6 +253,51 @@ export function AppProvider({ children }) {
     setData((prev) => ({ ...prev, preferences: { ...prev.preferences, ...patch } }))
   }, [])
 
+  const updateProfile = useCallback((patch) => {
+    setData((prev) => {
+      const profile = validateProfile({ ...prev.profile, ...patch })
+      // Sin mediciones registradas, el peso actual es el peso inicial.
+      if (patch.initialWeightKg !== undefined && prev.weightLog.length === 0) {
+        profile.weightKg = profile.initialWeightKg
+        profile.weightUpdatedAt = null
+      }
+      return { ...prev, profile }
+    })
+  }, [])
+
+  /** Añade una medición de peso corporal. Si ya hay una ese mismo día, la reemplaza. */
+  const addWeightEntry = useCallback((kg, when = new Date()) => {
+    const weight = Math.round(Number(kg) * 10) / 10
+    const date = new Date(when)
+    if (!Number.isFinite(weight) || weight < 25 || weight > 300 || Number.isNaN(date.getTime())) return false
+    const iso = date.toISOString()
+    setData((prev) => {
+      const key = dayKey(date)
+      const weightLog = [...prev.weightLog.filter((entry) => dayKey(entry.date) !== key), { id: makeId('weight'), date: iso, kg: weight }].sort(
+        (a, b) => new Date(a.date) - new Date(b.date)
+      )
+      return { ...prev, weightLog, profile: { ...prev.profile, weightKg: weight, weightUpdatedAt: iso } }
+    })
+    return true
+  }, [])
+
+  const deleteWeightEntry = useCallback((entryId) => {
+    setData((prev) => {
+      const weightLog = prev.weightLog.filter((entry) => entry.id !== entryId)
+      if (weightLog.length === prev.weightLog.length) return prev
+      const last = weightLog[weightLog.length - 1] || null
+      return {
+        ...prev,
+        weightLog,
+        profile: {
+          ...prev.profile,
+          weightKg: last ? last.kg : prev.profile.initialWeightKg,
+          weightUpdatedAt: last ? last.date : null
+        }
+      }
+    })
+  }, [])
+
   const importData = useCallback((nextData) => {
     setData({ ...nextData, activeSession: null })
   }, [])
@@ -267,6 +313,8 @@ export function AppProvider({ children }) {
       activeSession: data.activeSession,
       limits: data.limits,
       preferences: data.preferences,
+      profile: data.profile,
+      weightLog: data.weightLog,
       storageError,
       toast,
       notify,
@@ -286,6 +334,9 @@ export function AppProvider({ children }) {
       deleteSession,
       updateLimits,
       updatePreferences,
+      updateProfile,
+      addWeightEntry,
+      deleteWeightEntry,
       importData,
       resetData,
       maxSetsPerExercise: MAX_SETS_PER_EXERCISE
@@ -311,6 +362,9 @@ export function AppProvider({ children }) {
       deleteSession,
       updateLimits,
       updatePreferences,
+      updateProfile,
+      addWeightEntry,
+      deleteWeightEntry,
       importData,
       resetData
     ]
