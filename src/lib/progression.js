@@ -21,10 +21,13 @@ export function getMaxWeight(exercise, limits) {
   return Number(limits?.[key]) || 0
 }
 
-/** Carga inicial orientativa: 40 % del límite del equipo, redondeada a 0,5 kg. */
+/** Carga inicial: si el ejercicio define initialWeight, se usa ese valor; si no, 40 % del límite del equipo. */
 export function getStartingWeight(exercise, limits) {
   const max = getMaxWeight(exercise, limits)
   if (!max) return 0
+  if (typeof exercise?.initialWeight === 'number') {
+    return Math.min(max, Math.max(0, roundToHalf(exercise.initialWeight)))
+  }
   return Math.min(max, Math.max(MIN_WEIGHT, roundToHalf(max * 0.4)))
 }
 
@@ -262,11 +265,14 @@ function getProgressionStart(exercise, limits) {
     })
   }
   const start = getStartingWeight(exercise, limits)
+  const note = exercise.weightNote
+    ? `Peso inicial indicado: ${exercise.weightNote}.`
+    : `Prueba con aprox. ${formatKg(start)} ${loadUnitLabel(exercise)} (40 % del límite de tu equipo).`
   return baseResult({
     status: 'start',
     action: 'Empieza suave',
     headline: 'Empieza con una carga manejable',
-    detail: `Prueba con aprox. ${formatKg(start)} ${loadUnitLabel(exercise)} (40 % del límite de tu equipo) y deja 3–4 repeticiones en reserva. Objetivo: ${target.sets} series de ${target.repsMin}–${target.repsMax} ${unit}. Si llegas al tope con facilidad, sube solo un poco; si no, mantén o baja.`,
+    detail: `${note} Deja unas 3 repeticiones posibles al terminar cada serie. Objetivo: ${target.sets} series de ${target.repsMin}–${target.repsMax} ${unit}. Si llegas al tope con facilidad, sube solo un poco; si no, mantén o baja.`,
     suggestedWeight: start,
     suggestedSets: target.sets
   })

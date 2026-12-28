@@ -106,6 +106,7 @@ export default function RoutineDetail() {
                   </span>
                   <div className="exercise-row__meta">
                     <em>{formatTarget(exercise)}</em>
+                    {exercise.weightNote && <em>{exercise.weightNote}</em>}
                     <em>Descanso {formatRest(exercise.target.restSec)}</em>
                   </div>
                 </div>

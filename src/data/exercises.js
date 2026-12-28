@@ -48,6 +48,8 @@ export const EXERCISES = [
     loadType: 'single',
     art: 'goblet-squat',
     level: 'Principiante',
+    initialWeight: 3,
+    weightNote: '3 kg en discos + barra',
     summary:
       'Una sentadilla profunda y estable. Sostén una mancuerna (3 kg en discos + barra) con ambas manos frente al pecho; baja controladamente y vuelve a subir.',
     steps: [
@@ -109,6 +111,8 @@ export const EXERCISES = [
     loadType: 'per_hand',
     art: 'db-rdl',
     level: 'Principiante',
+    initialWeight: 3,
+    weightNote: '3 kg en discos por mancuerna',
     summary:
       'Lleva la cadera hacia atrás manteniendo la espalda neutra. Baja las mancuernas cerca de tus piernas. Peso inicial: 3 kg en discos por mancuerna.',
     steps: [
@@ -139,6 +143,8 @@ export const EXERCISES = [
     loadType: 'per_hand',
     art: 'db-ohp',
     level: 'Principiante',
+    initialWeight: 0,
+    weightNote: 'Barras vacías, sin discos',
     summary:
       'Empuja las barras desde los hombros hacia arriba sin arquear la espalda. Peso inicial: barras vacías, sin discos.',
     steps: [
@@ -199,6 +205,8 @@ export const EXERCISES = [
     loadType: 'per_hand',
     art: 'alt-curl',
     level: 'Principiante',
+    initialWeight: 0,
+    weightNote: 'Probar barras vacías; después 3 kg en discos',
     summary:
       'Flexiona los codos manteniéndolos cerca del torso. No balancees el cuerpo. Prueba primero con barras vacías; después con una mancuerna cargada de 3 kg en discos (8 repeticiones de prueba).',
     steps: [
@@ -229,6 +237,8 @@ export const EXERCISES = [
     loadType: 'bodyweight',
     art: 'calf-raise',
     level: 'Principiante',
+    initialWeight: 0,
+    weightNote: 'Sin peso',
     summary:
       'Eleva los talones, mantén brevemente la posición y baja lentamente. Se realiza sin peso.',
     steps: [
@@ -289,6 +299,8 @@ export const EXERCISES = [
     loadType: 'per_hand',
     art: 'floor-press',
     level: 'Principiante',
+    initialWeight: 3,
+    weightNote: '3 kg en discos por mancuerna',
     summary:
       'Acuéstate boca arriba, empuja ambas mancuernas hacia arriba y baja lentamente. No necesitas banco. Peso inicial: 3 kg en discos por mancuerna.',
     steps: [
@@ -319,6 +331,8 @@ export const EXERCISES = [
     loadType: 'single',
     art: 'one-arm-row',
     level: 'Principiante',
+    initialWeight: 3,
+    weightNote: '3 kg en discos + barra',
     summary:
       'Apoya una mano en una superficie estable y lleva la mancuerna hacia la cadera. Haz ambos lados. Peso inicial: 3 kg en discos + barra.',
     steps: [
@@ -380,6 +394,8 @@ export const EXERCISES = [
     loadType: 'bodyweight',
     art: 'lunge',
     level: 'Principiante',
+    initialWeight: 0,
+    weightNote: 'Sin peso',
     summary:
       'Retrocede una pierna, flexiona ambas rodillas y vuelve a subir. Puedes apoyarte en una pared para equilibrarte. Se realiza sin peso.',
     steps: [
@@ -743,6 +759,8 @@ export const EXERCISES = [
     loadType: 'bodyweight',
     art: 'dead-bug',
     level: 'Principiante',
+    initialWeight: 0,
+    weightNote: 'Sin peso',
     summary:
       'Ejercicio de control motor en el que abdomen y zona media mantienen la espalda estable mientras brazos y piernas se mueven.',
     steps: [

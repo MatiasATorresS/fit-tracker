@@ -40,11 +40,12 @@ describe('getMaxWeight y carga inicial', () => {
     expect(getMaxWeight(getExercise('pushups'), DEFAULT_LIMITS)).toBe(0)
   })
 
-  it('propone un 40 % del límite redondeado a 0,5 kg', () => {
-    expect(getStartingWeight(getExercise('db-ohp'), DEFAULT_LIMITS)).toBe(3)
+  it('propone la carga inicial configurada o un 40 % del límite redondeado a 0,5 kg', () => {
+    expect(getStartingWeight(getExercise('db-ohp'), DEFAULT_LIMITS)).toBe(0)
+    expect(getStartingWeight(getExercise('db-floor-press'), DEFAULT_LIMITS)).toBe(3)
     expect(getStartingWeight(getExercise('barbell-squat'), DEFAULT_LIMITS)).toBe(6)
     expect(getStartingWeight(getExercise('pushups'), DEFAULT_LIMITS)).toBe(0)
-    expect(getStartingWeight(getExercise('db-ohp'), { dumbbell: 20, barbell: 40, kettlebell: 20 })).toBe(8)
+    expect(getStartingWeight(getExercise('barbell-squat'), { dumbbell: 20, barbell: 40, kettlebell: 20 })).toBe(16)
   })
 })
 
@@ -52,7 +53,7 @@ describe('progresión con cargas', () => {
   it('sin historial recomienda empezar suave con 1 serie', () => {
     const result = getProgression('db-ohp', [], DEFAULT_LIMITS)
     expect(result.status).toBe('start')
-    expect(result.suggestedWeight).toBe(3)
+    expect(result.suggestedWeight).toBe(0)
     expect(result.suggestedSets).toBe(1)
   })
 
@@ -232,7 +233,7 @@ describe('createActiveSession', () => {
     expect(active.routineId).toBe('A')
     expect(active.exercises).toHaveLength(routine.exerciseIds.length)
     const press = active.exercises.find((entry) => entry.exerciseId === 'db-ohp')
-    expect(press.sets).toEqual([{ weight: 3, reps: 8, done: false }])
+    expect(press.sets).toEqual([{ weight: 0, reps: 8, done: false }])
     const plank = active.exercises.find((entry) => entry.exerciseId === 'plank')
     expect(plank.sets[0]).toEqual({ weight: 0, reps: 20, done: false })
     expect(active.rest).toBeNull()
