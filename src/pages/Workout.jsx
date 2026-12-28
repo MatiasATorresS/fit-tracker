@@ -182,6 +182,12 @@ export default function Workout() {
     notify('Sesión pausada. Puedes reanudarla cuando quieras desde Inicio.')
   }
 
+  const inWarmup = !warmupDone && currentIndex === 0 && doneSets === 0
+  const warmupCheckedCount = WARMUP_STEPS.filter((step) => checkedWarmup[step.name]).length
+  const prepCheckedCount = PREP_STEPS.filter((step) => checkedWarmup[`prep:${step.name}`]).length
+  const totalWarmupItems = WARMUP_STEPS.length + PREP_STEPS.length
+  const warmupTotalDone = warmupCheckedCount + prepCheckedCount
+
   return (
     <div className="workout">
       <header className="workout-top">
@@ -190,7 +196,7 @@ export default function Workout() {
           <span>Pausar</span>
         </button>
         <div className="workout-top__center">
-          <span>{routine.name}</span>
+          <span>{inWarmup ? 'Calentamiento' : routine.name}</span>
           <strong>{formatClock(elapsedSec)}</strong>
         </div>
         <button type="button" className="workout-top__btn workout-top__btn--finish" onClick={() => { setFinishError(''); setFinishOpen(true) }}>
@@ -199,48 +205,53 @@ export default function Workout() {
         </button>
       </header>
       <div className="workout-progress" aria-hidden="true">
-        <span style={{ width: `${completeness * 100}%` }} />
+        <span style={{ width: `${(inWarmup ? warmupTotalDone / totalWarmupItems : completeness) * 100}%` }} />
       </div>
 
       <main className="workout-main">
-        <div className="workout-pills" role="tablist" aria-label="Ejercicios de la rutina">
-          {exercises.map((item, index) => {
-            const itemExercise = getExercise(item.exerciseId)
-            const done = item.sets.length > 0 && item.sets.every((set) => set.done)
-            return (
-              <button
-                key={item.exerciseId}
-                type="button"
-                role="tab"
-                aria-selected={index === currentIndex}
-                aria-label={`Ejercicio ${index + 1} de ${exercises.length}: ${itemExercise?.name || ''}${done ? ', completado' : ''}`}
-                className={`workout-pill ${index === currentIndex ? 'is-current' : ''} ${done ? 'is-done' : ''}`}
-                onClick={() => handleGoTo(index)}
-              >
-                {done ? <Check size={15} strokeWidth={3} aria-hidden="true" /> : index + 1}
-              </button>
-            )
-          })}
-        </div>
+        {!inWarmup && (
+          <>
+            <div className="workout-pills" role="tablist" aria-label="Ejercicios de la rutina">
+              {exercises.map((item, index) => {
+                const itemExercise = getExercise(item.exerciseId)
+                const done = item.sets.length > 0 && item.sets.every((set) => set.done)
+                return (
+                  <button
+                    key={item.exerciseId}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === currentIndex}
+                    aria-label={`Ejercicio ${index + 1} de ${exercises.length}: ${itemExercise?.name || ''}${done ? ', completado' : ''}`}
+                    className={`workout-pill ${index === currentIndex ? 'is-current' : ''} ${done ? 'is-done' : ''}`}
+                    onClick={() => handleGoTo(index)}
+                  >
+                    {done ? <Check size={15} strokeWidth={3} aria-hidden="true" /> : index + 1}
+                  </button>
+                )
+              })}
+            </div>
 
-        <div className="workout-count">
-          <span>
-            Ejercicio {currentIndex + 1} de {exercises.length}
-          </span>
-          <span>
-            {doneSets} de {totalSets} series
-          </span>
-        </div>
+            <div className="workout-count">
+              <span>
+                Ejercicio {currentIndex + 1} de {exercises.length}
+              </span>
+              <span>
+                {doneSets} de {totalSets} series
+              </span>
+            </div>
+          </>
+        )}
 
-        {!warmupDone && currentIndex === 0 && doneSets === 0 ? (
+        {inWarmup ? (
           <section className="sets-card" aria-labelledby="warmup-title">
             <div className="sets-card__head">
               <div>
-                <h2 id="warmup-title">Calentamiento (7–8 min)</h2>
+                <p className="eyebrow">Paso previo · 7–8 min</p>
+                <h2 id="warmup-title">Calentamiento</h2>
                 <p>Sin discos ni mancuernas · prepárate sin cansarte</p>
               </div>
               <span className="pill pill--soft">
-                {WARMUP_STEPS.filter((step) => checkedWarmup[step.name]).length}/{WARMUP_STEPS.length}
+                {warmupCheckedCount}/{WARMUP_STEPS.length}
               </span>
             </div>
             <div className="set-rows">
@@ -250,17 +261,26 @@ export default function Workout() {
                   <div
                     key={step.name}
                     className={`set-row ${isChecked ? 'is-done' : ''}`}
-                    style={{ gridTemplateColumns: '28px 1fr 44px', gap: '10px', alignItems: 'center' }}
+                    style={{ gridTemplateColumns: '28px 1fr auto', gap: '12px', alignItems: 'center', cursor: 'pointer' }}
+                    onClick={() => setCheckedWarmup((prev) => ({ ...prev, [step.name]: !prev[step.name] }))}
                   >
                     <span className="set-row__num">{index + 1}</span>
                     <div>
-                      <strong>{step.name}</strong> · <span>{step.duration}</span>
-                      <p style={{ margin: '2px 0 0', fontSize: '0.85rem', opacity: 0.8 }}>{step.detail}</p>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <strong>{step.name}</strong>
+                        <span className="pill pill--soft" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>
+                          {step.duration}
+                        </span>
+                      </div>
+                      <p style={{ margin: '4px 0 0', fontSize: '0.84rem', opacity: 0.78, lineHeight: 1.4 }}>{step.detail}</p>
                     </div>
                     <button
                       type="button"
-                      className={`check-btn ${isChecked ? 'is-done' : ''}`}
-                      onClick={() => setCheckedWarmup((prev) => ({ ...prev, [step.name]: !prev[step.name] }))}
+                      className={`set-check ${isChecked ? 'is-done' : ''}`}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        setCheckedWarmup((prev) => ({ ...prev, [step.name]: !prev[step.name] }))
+                      }}
                       aria-label={`Marcar ${step.name} como completado`}
                       aria-pressed={isChecked}
                     >
@@ -270,23 +290,53 @@ export default function Workout() {
                 )
               })}
             </div>
-            <div className="info-card" style={{ marginTop: '14px' }}>
-              <Info size={18} aria-hidden="true" />
+
+            <div className="sets-card__head" style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--border, rgba(255,255,255,0.08))' }}>
               <div>
-                <strong>Preparación específica (2–4 min · no cuenta como serie)</strong>
-                <ul>
-                  {PREP_STEPS.map((step) => (
-                    <li key={step.name}>
-                      <strong>{step.name}:</strong> {step.detail}
-                    </li>
-                  ))}
-                </ul>
+                <h2 style={{ fontSize: '1.05rem' }}>Preparación específica</h2>
+                <p>2–4 min · repeticiones de práctica (no cuentan como serie)</p>
               </div>
+              <span className="pill pill--soft">
+                {prepCheckedCount}/{PREP_STEPS.length}
+              </span>
             </div>
+            <div className="set-rows">
+              {PREP_STEPS.map((step, index) => {
+                const key = `prep:${step.name}`
+                const isChecked = Boolean(checkedWarmup[key])
+                return (
+                  <div
+                    key={key}
+                    className={`set-row ${isChecked ? 'is-done' : ''}`}
+                    style={{ gridTemplateColumns: '28px 1fr auto', gap: '12px', alignItems: 'center', cursor: 'pointer' }}
+                    onClick={() => setCheckedWarmup((prev) => ({ ...prev, [key]: !prev[key] }))}
+                  >
+                    <span className="set-row__num">{index + 1}</span>
+                    <div>
+                      <strong>{step.name}</strong>
+                      <p style={{ margin: '2px 0 0', fontSize: '0.84rem', opacity: 0.78 }}>{step.detail}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className={`set-check ${isChecked ? 'is-done' : ''}`}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        setCheckedWarmup((prev) => ({ ...prev, [key]: !prev[key] }))
+                      }}
+                      aria-label={`Marcar ${step.name} como completado`}
+                      aria-pressed={isChecked}
+                    >
+                      <Check size={16} strokeWidth={3} aria-hidden="true" />
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+
             <button
               type="button"
               className="btn btn--primary btn--lg btn--block"
-              style={{ marginTop: '16px' }}
+              style={{ marginTop: '18px' }}
               onClick={() => {
                 setWarmupDone(true)
                 window.scrollTo({ top: 0, behavior: 'smooth' })
