@@ -20,7 +20,7 @@ import Modal from '../components/Modal.jsx'
 import NumberField from '../components/NumberField.jsx'
 import RestTimer from '../components/RestTimer.jsx'
 import { EQUIPMENT, getExercise, LOAD_TYPES, MUSCLES } from '../data/exercises.js'
-import { getRoutine, WARMUP } from '../data/routines.js'
+import { getRoutine, PREP_STEPS, WARMUP_STEPS } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatClock, formatNumber, formatWeight } from '../lib/dates.js'
 import { unlockAudio, vibrate } from '../lib/feedback.js'
@@ -54,6 +54,8 @@ export default function Workout() {
   const [discardOpen, setDiscardOpen] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
   const [finishError, setFinishError] = useState('')
+  const [warmupDone, setWarmupDone] = useState(false)
+  const [checkedWarmup, setCheckedWarmup] = useState({})
   const setRowRefs = useRef([])
 
   const pausedAt = activeSession?.pausedAt || null
@@ -230,17 +232,72 @@ export default function Workout() {
           </span>
         </div>
 
-        {currentIndex === 0 && doneSets === 0 && (
-          <details className="info-card warmup">
-            <summary>Antes de empezar: calentamiento (5–8 min)</summary>
-            <ul>
-              {WARMUP.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </details>
-        )}
-
+        {!warmupDone && currentIndex === 0 && doneSets === 0 ? (
+          <section className="sets-card" aria-labelledby="warmup-title">
+            <div className="sets-card__head">
+              <div>
+                <h2 id="warmup-title">Calentamiento (7–8 min)</h2>
+                <p>Sin discos ni mancuernas · prepárate sin cansarte</p>
+              </div>
+              <span className="pill pill--soft">
+                {WARMUP_STEPS.filter((step) => checkedWarmup[step.name]).length}/{WARMUP_STEPS.length}
+              </span>
+            </div>
+            <div className="set-rows">
+              {WARMUP_STEPS.map((step, index) => {
+                const isChecked = Boolean(checkedWarmup[step.name])
+                return (
+                  <div
+                    key={step.name}
+                    className={`set-row ${isChecked ? 'is-done' : ''}`}
+                    style={{ gridTemplateColumns: '28px 1fr 44px', gap: '10px', alignItems: 'center' }}
+                  >
+                    <span className="set-row__num">{index + 1}</span>
+                    <div>
+                      <strong>{step.name}</strong> · <span>{step.duration}</span>
+                      <p style={{ margin: '2px 0 0', fontSize: '0.85rem', opacity: 0.8 }}>{step.detail}</p>
+                    </div>
+                    <button
+                      type="button"
+                      className={`check-btn ${isChecked ? 'is-done' : ''}`}
+                      onClick={() => setCheckedWarmup((prev) => ({ ...prev, [step.name]: !prev[step.name] }))}
+                      aria-label={`Marcar ${step.name} como completado`}
+                      aria-pressed={isChecked}
+                    >
+                      <Check size={16} strokeWidth={3} aria-hidden="true" />
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+            <div className="info-card" style={{ marginTop: '14px' }}>
+              <Info size={18} aria-hidden="true" />
+              <div>
+                <strong>Preparación específica (2–4 min · no cuenta como serie)</strong>
+                <ul>
+                  {PREP_STEPS.map((step) => (
+                    <li key={step.name}>
+                      <strong>{step.name}:</strong> {step.detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="btn btn--primary btn--lg btn--block"
+              style={{ marginTop: '16px' }}
+              onClick={() => {
+                setWarmupDone(true)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+            >
+              <Play size={18} fill="currentColor" aria-hidden="true" />
+              Empezar ejercicios (1/{exercises.length})
+            </button>
+          </section>
+        ) : (
+        <>
         <section className="workout-hero">
           <div className="workout-hero__art">
             <ExerciseArt art={exercise.art} name={exercise.name} />
@@ -372,6 +429,8 @@ export default function Workout() {
               : progression.detail}
           </p>
         </div>
+        </>
+        )}
       </main>
 
       {activeSession.rest && !isPaused && (
