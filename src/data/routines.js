@@ -83,14 +83,53 @@ export const WEEK_PLAN = [
   { day: 'Domingo', label: 'Descanso' }
 ]
 
-export const WARMUP = [
-  '1 minuto de marcha en el sitio',
-  '10 sentadillas sin peso',
-  '10 movimientos de cadera',
-  '10 círculos de brazos hacia adelante y 10 hacia atrás',
-  '10 flexiones contra la pared',
-  'Algunas repeticiones suaves de los primeros ejercicios'
+export const WARMUP_STEPS = [
+  {
+    name: 'Marcha en el sitio',
+    duration: '2 minutos',
+    detail: 'Camina sin desplazarte, levantando ligeramente las rodillas y moviendo los brazos.'
+  },
+  {
+    name: 'Círculos de hombros y brazos',
+    duration: '1 minuto',
+    detail: 'Haz 10 círculos hacia adelante y 10 hacia atrás. Después realiza movimientos suaves de brazos.'
+  },
+  {
+    name: 'Bisagra de cadera sin peso',
+    duration: '1 minuto',
+    detail: 'Lleva la cadera hacia atrás manteniendo la espalda neutra, como preparación para el peso muerto rumano. Haz 10 repeticiones.'
+  },
+  {
+    name: 'Sentadillas sin peso',
+    duration: '1 minuto',
+    detail: 'Haz 10 repeticiones controladas, sin bajar más de lo que te resulte cómodo.'
+  },
+  {
+    name: 'Zancadas hacia atrás suaves',
+    duration: '1 minuto',
+    detail: 'Haz 5 por pierna, con un movimiento corto y controlado. Puedes apoyarte en una pared.'
+  },
+  {
+    name: 'Flexiones contra la pared',
+    duration: '1 minuto',
+    detail: 'Haz 8–10 repeticiones suaves para preparar pecho, hombros y brazos.'
+  }
 ]
+
+export const PREP_STEPS = [
+  { name: 'Sentadilla goblet', detail: '8 repeticiones sin peso.' },
+  { name: 'Press de pecho', detail: '8 repeticiones con las barras vacías o la configuración más ligera.' },
+  { name: 'Peso muerto rumano', detail: '8 repeticiones sin peso.' }
+]
+
+export const SESSION_FLOW = [
+  { phase: 'Calentamiento', detail: '7–8 minutos · Movilidad y activación' },
+  { phase: 'Preparación específica', detail: '2–4 minutos · Repeticiones suaves de práctica' },
+  { phase: 'Entrenamiento Full Body', detail: 'Ejercicios, series y cargas de tu programa' },
+  { phase: 'Vuelta a la calma', detail: '2–3 minutos · Caminar suavemente y recuperar la respiración' }
+]
+
+export const WARMUP = WARMUP_STEPS.map((step) => `${step.name} (${step.duration}): ${step.detail}`)
 
 export const PROGRAM = [
   { week: 1, days: 2, goal: 'Aprender los movimientos (2 sesiones)' },

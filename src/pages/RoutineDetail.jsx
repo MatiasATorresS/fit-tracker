@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Clock, Dumbbell, Info, ListChecks, Play, Target } from 'lucide-react'
 import { EQUIPMENT, EXERCISE_MAP, MUSCLES } from '../data/exercises.js'
-import { getRoutine, PROGRAM, WARMUP } from '../data/routines.js'
+import { getRoutine, PREP_STEPS, PROGRAM, SESSION_FLOW, WARMUP_STEPS } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatRest, formatTarget } from '../lib/format.js'
 import { getProgramWeek } from '../lib/program.js'
@@ -120,13 +120,31 @@ export default function RoutineDetail() {
       <div className="info-card">
         <Info size={19} aria-hidden="true" />
         <div>
-          <strong>Calentamiento (5–8 min)</strong>
+          <strong>Calentamiento antes de entrenar (7–8 min · sin discos ni mancuernas)</strong>
           <ul>
-            {WARMUP.map((item) => (
-              <li key={item}>{item}</li>
+            {WARMUP_STEPS.map((step) => (
+              <li key={step.name}>
+                <strong>{step.name}</strong> ({step.duration}) — {step.detail}
+              </li>
             ))}
           </ul>
-          <p>No necesitas cansarte. Antes de cargar, comprueba que los seguros estén firmes.</p>
+          <p><strong>Preparación específica (2–4 min, no cuenta como serie):</strong></p>
+          <ul>
+            {PREP_STEPS.map((step) => (
+              <li key={step.name}>
+                <strong>{step.name}:</strong> {step.detail}
+              </li>
+            ))}
+          </ul>
+          <p><strong>Tu sesión completa:</strong></p>
+          <ul>
+            {SESSION_FLOW.map((item) => (
+              <li key={item.phase}>
+                <strong>{item.phase}:</strong> {item.detail}
+              </li>
+            ))}
+          </ul>
+          <p>El calentamiento debe prepararte, no cansarte. Antes de cargar, comprueba que los seguros estén firmes.</p>
         </div>
       </div>
 
