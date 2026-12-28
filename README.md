@@ -8,7 +8,7 @@ PWA instalable para organizar y registrar rutinas de fuerza en casa con un set a
 
 - **Una rutina Full Body** para repetir tres veces por semana en días no consecutivos (por ejemplo, lunes, miércoles y viernes). Empieza con 2 series por ejercicio y cargas manejables; el cuarto día queda para más adelante.
 - **Perfil y peso corporal**: edad, sexo, estatura, objetivo, nivel, lugar de entrenamiento y frecuencia; registro de peso con peso inicial (50 kg), mediciones periódicas y gráfico de evolución.
-- **Biblioteca con 28 ejercicios**: 8 usados en la rutina actual y el resto como alternativas. Cada uno incluye ilustración de posición inicial y final, músculos trabajados, pasos, consejos técnicos, errores frecuentes, alternativas más fáciles y tu progresión personal.
+- **Biblioteca con 28 ejercicios**: 8 usados en la rutina actual (incluye calentamiento y guía de recuperación) y el resto como alternativas. Cada uno incluye ilustración de posición inicial y final, músculos trabajados, pasos, consejos técnicos, errores frecuentes, alternativas más fáciles y tu progresión personal.
 - **Sesión guiada**: pesos y repeticiones precargados, check por serie, añadir o quitar series, temporizador de descanso con sonido/vibración, pausa y reanudación, finalizar o descartar.
 - **Progresión conservadora**: carga inicial suave, foco en técnica y repeticiones, y subida de peso solo tras dos sesiones seguidas completando el tope en todas las series. Sin subidas automáticas.
 - **Historial y progreso**: últimas sesiones, estadísticas, gráfico semanal, evolución por ejercicio, récords personales y detalle de cada sesión.
@@ -27,7 +27,9 @@ PWA instalable para organizar y registrar rutinas de fuerza en casa con un set a
 | Sábado | Descanso o actividad ligera |
 | Domingo | Descanso |
 
-La misma sesión cada vez, con 2 series iniciales por ejercicio: sentadilla goblet con kettlebell, peso muerto rumano con mancuernas, flexiones, remo con mancuerna a una mano, press militar de pie con mancuernas, curl de bíceps alterno, extensión de tríceps sobre la cabeza y dead bug. Cubre cuádriceps, isquiotibiales y glúteos, pecho, espalda, hombros, bíceps, tríceps y abdomen.
+La misma sesión cada vez: sentadilla goblet, press de suelo, remo a una mano, peso muerto rumano, press de hombros, curl de bíceps, elevación de talones y dead bug. Entre 1 y 2 series por ejercicio, con calentamiento guiado de 5–8 minutos.
+
+El programa dura 6 semanas: 2 días por semana en las semanas 1 y 2, y 3 días desde la semana 3.
 
 Las rutinas antiguas A, B y C se conservan internamente para poder mostrar sesiones ya registradas; la app siempre recomienda Full Body. No recomienda entrenar el mismo día ni el día siguiente al último entrenamiento: si decides hacerlo, te avisa y te permite continuar.
 

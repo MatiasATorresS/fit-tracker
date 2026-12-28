@@ -1,14 +1,15 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Clock, Dumbbell, Info, ListChecks, Play, Target } from 'lucide-react'
 import { EQUIPMENT, EXERCISE_MAP, MUSCLES } from '../data/exercises.js'
-import { getRoutine } from '../data/routines.js'
+import { getRoutine, PROGRAM, WARMUP } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatRest, formatTarget } from '../lib/format.js'
+import { getProgramWeek } from '../lib/program.js'
 
 export default function RoutineDetail() {
   const { routineId } = useParams()
   const navigate = useNavigate()
-  const { activeSession, startSession, notify } = useApp()
+  const { activeSession, sessions, profile, startSession, notify } = useApp()
   const routine = getRoutine(routineId)
 
   if (!routine) {
@@ -28,6 +29,8 @@ export default function RoutineDetail() {
   const exercises = routine.exerciseIds.map((id) => EXERCISE_MAP[id]).filter(Boolean)
   const totalSets = exercises.reduce((total, exercise) => total + exercise.target.sets, 0)
   const isActive = activeSession?.routineId === routine.id
+  const program = getProgramWeek(sessions)
+  const protein = [1.6, 2].map((factor) => Math.round(profile.weightKg * factor))
 
   function start() {
     if (activeSession) {
@@ -116,22 +119,51 @@ export default function RoutineDetail() {
       <div className="info-card">
         <Info size={19} aria-hidden="true" />
         <div>
-          <strong>Antes de empezar</strong>
-          <p>
-            Dedica 5 minutos a mover articulaciones y hacer unas series suaves de calentamiento. Empieza con 2 series por ejercicio, cargas manejables y repeticiones controladas; no hace falta llegar al fallo en todas las series. Si la técnica falla, baja la carga.
-          </p>
+          <strong>Calentamiento (5–8 min)</strong>
+          <ul>
+            {WARMUP.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p>No necesitas cansarte. Antes de cargar, comprueba que los seguros estén firmes.</p>
         </div>
       </div>
 
-      <div className="info-card">
-        <Target size={19} aria-hidden="true" />
-        <div>
-          <strong>Cómo progresar</strong>
-          <p>
-            Repite esta misma rutina tres veces por semana durante las primeras 4–6 semanas. Completa todas las series dentro del rango de repeticiones; cuando llegues al tope en todas durante dos sesiones seguidas, la app te propondrá subir 1,5 kg (o añadir una serie si ya estás en el límite de tu equipo).
-          </p>
-        </div>
-      </div>
+      {!routine.archived && (
+        <>
+          <div className="info-card">
+            <Target size={19} aria-hidden="true" />
+            <div>
+              <strong>{program.finished ? 'Programa de 6 semanas completado' : `Semana ${program.week} de 6`}</strong>
+              <ul>
+                {PROGRAM.map((item) => (
+                  <li key={item.week}>
+                    {item.week === program.week ? <strong>Semana {item.week}</strong> : `Semana ${item.week}`}: {item.days} días · {item.goal}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Cuando completes el máximo de repeticiones con buena técnica en dos sesiones seguidas, la app te propondrá progresar. No hace falta subir todos los ejercicios a la vez.
+              </p>
+            </div>
+          </div>
+
+          <div className="info-card">
+            <Info size={19} aria-hidden="true" />
+            <div>
+              <strong>Alimentación y recuperación</strong>
+              <ul>
+                <li>Proteína: aprox. {protein[0]}–{protein[1]} g al día</li>
+                <li>Tres comidas principales y una colación si la necesitas</li>
+                <li>Calorías suficientes para subir de peso de forma gradual</li>
+                <li>Dormir 7–9 horas</li>
+                <li>Registrar tu peso en condiciones similares</li>
+              </ul>
+              <p>Es una referencia general, no una indicación médica.</p>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }

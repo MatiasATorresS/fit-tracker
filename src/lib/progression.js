@@ -266,7 +266,7 @@ function getProgressionStart(exercise, limits) {
     status: 'start',
     action: 'Empieza suave',
     headline: 'Empieza con una carga manejable',
-    detail: `Prueba con aprox. ${formatKg(start)} ${loadUnitLabel(exercise)} (40 % del límite de tu equipo) y ajusta según tu técnica. Objetivo: ${target.sets} series de ${target.repsMin}–${target.repsMax} ${unit}. Si llegas al tope con facilidad, sube solo un poco; si no, mantén o baja.`,
+    detail: `Prueba con aprox. ${formatKg(start)} ${loadUnitLabel(exercise)} (40 % del límite de tu equipo) y deja 3–4 repeticiones en reserva. Objetivo: ${target.sets} series de ${target.repsMin}–${target.repsMax} ${unit}. Si llegas al tope con facilidad, sube solo un poco; si no, mantén o baja.`,
     suggestedWeight: start,
     suggestedSets: target.sets
   })

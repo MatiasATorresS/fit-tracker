@@ -67,7 +67,7 @@ export const EXERCISES = [
       'Levantar los talones o redondear la espalda baja.',
       'Separar la kettlebell del pecho y cargar la zona lumbar.'
     ],
-    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 10, repsMax: 12, restSec: 90, unit: 'reps' }
   },
   {
     id: 'pushups',
@@ -128,7 +128,7 @@ export const EXERCISES = [
       'Flexionar demasiado las rodillas y convertir el ejercicio en una sentadilla.',
       'Separar las mancuernas del cuerpo durante el descenso.'
     ],
-    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 10, repsMax: 12, restSec: 90, unit: 'reps' }
   },
   {
     id: 'db-ohp',
@@ -218,21 +218,21 @@ export const EXERCISES = [
       'Balancear los codos hacia delante y atrás.',
       'Hacer medias repeticiones por usar demasiado peso.'
     ],
-    target: { sets: 2, repsMin: 10, repsMax: 15, restSec: 60, unit: 'reps' }
+    target: { sets: 1, repsMin: 10, repsMax: 15, restSec: 60, unit: 'reps' }
   },
   {
     id: 'calf-raise',
     name: 'Elevación de talones de pie',
     primary: 'calves',
     secondary: [],
-    equipment: 'bodyweight',
-    loadType: 'bodyweight',
+    equipment: 'dumbbells',
+    loadType: 'per_hand',
     art: 'calf-raise',
     level: 'Principiante',
     summary:
       'Trabaja los gemelos y el sóleo con un movimiento sencillo. Con poco equipo puedes conseguir un estímulo grande si controlas la subida y la bajada.',
     steps: [
-      'De pie, pies a la anchura de la cadera; apoya una mano en la pared para mantener el equilibrio.',
+      'De pie, pies a la anchura de la cadera, con una mancuerna en cada mano (o una sola, apoyando la otra mano en la pared).',
       'Empuja el peso sobre la zona del dedo gordo y sube los talones lo más alto posible.',
       'Mantén un segundo arriba apretando las pantorrillas.',
       'Baja los talones de forma lenta y controlada hasta el suelo.',
@@ -240,7 +240,7 @@ export const EXERCISES = [
     ],
     tips: [
       'Puedes hacerlo sobre el borde de un escalón firme para ganar recorrido, sujetándote a la pared.',
-      'Cuando el peso corporal se quede corto, añade una mancuerna o pasa a la versión a una pierna.',
+      'Si te cuesta mantener el equilibrio, usa una sola mancuerna y apóyate en la pared.',
       'No rebotes: pausa abajo y controla cada repetición.'
     ],
     mistakes: [
@@ -248,7 +248,7 @@ export const EXERCISES = [
       'Doblar las rodillas para ayudarse.',
       'Hacer repeticiones muy cortas sin llegar arriba del todo.'
     ],
-    target: { sets: 3, repsMin: 12, repsMax: 20, restSec: 60, unit: 'reps' }
+    target: { sets: 2, repsMin: 12, repsMax: 15, restSec: 60, unit: 'reps' }
   },
   {
     id: 'plank',
@@ -308,7 +308,7 @@ export const EXERCISES = [
       'Arquear en exceso la espalda baja.',
       'Bajar las mancuernas hacia la barriga en lugar de hacia el pecho.'
     ],
-    target: { sets: 3, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
+    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 90, unit: 'reps' }
   },
   {
     id: 'db-one-arm-row',
@@ -762,7 +762,7 @@ export const EXERCISES = [
       'Mover brazos y piernas con impulso.',
       'Aguantar la respiración.'
     ],
-    target: { sets: 2, repsMin: 8, repsMax: 12, restSec: 60, unit: 'reps' }
+    target: { sets: 2, repsMin: 8, repsMax: 8, restSec: 60, unit: 'reps' }
   },
   {
     id: 'bodyweight-squat',

@@ -19,6 +19,7 @@ import { getExercise } from '../data/exercises.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatDateLong, formatNumber, formatShortDate, formatWeight, relativeDayLabel } from '../lib/dates.js'
 import { GOAL_OPTIONS, getWeightDelta, optionLabel } from '../lib/profile.js'
+import { getProgramWeek } from '../lib/program.js'
 import { getSummaryStats, getTrainingSchedule, sessionSetCount, sessionVolume } from '../lib/stats.js'
 
 export default function Home() {
@@ -28,7 +29,8 @@ export default function Home() {
 
   const now = new Date()
   const schedule = getTrainingSchedule(sessions, now)
-  const summary = getSummaryStats(sessions, now, profile.frequency)
+  const program = getProgramWeek(sessions, now)
+  const summary = getSummaryStats(sessions, now, Math.min(profile.frequency, program.days))
   const weightDelta = getWeightDelta(profile)
   const nextRoutine = schedule.nextRoutine
   const activeRoutine = activeSession ? getRoutine(activeSession.routineId) : null

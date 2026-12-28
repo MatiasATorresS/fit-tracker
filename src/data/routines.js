@@ -10,9 +10,9 @@ export const ROUTINES = [
     title: 'Cuerpo completo',
     subtitle: 'Rutina principal · 3 veces por semana',
     description:
-      'La misma sesión de cuerpo completo para repetir en días no consecutivos (por ejemplo, lunes, miércoles y viernes). Trabaja cuádriceps, isquiotibiales y glúteos, pecho, espalda, hombros, bíceps, tríceps y abdomen. Empieza con 2 series por ejercicio y cargas manejables; la app sumará repeticiones y peso según tu rendimiento real.',
-    estimatedMin: 40,
-    exerciseIds: ['goblet-squat', 'db-rdl', 'pushups', 'db-one-arm-row', 'db-ohp', 'db-alt-curl', 'db-overhead-triceps', 'dead-bug']
+      'La misma sesión de cuerpo completo para repetir en días no consecutivos (por ejemplo, lunes, miércoles y viernes). Trabaja cuádriceps, isquiotibiales y glúteos, pecho, espalda, hombros, bíceps, tríceps, pantorrillas y abdomen. Empieza con 1–2 series por ejercicio y cargas manejables; la app sumará repeticiones y peso según tu rendimiento real.',
+    estimatedMin: 45,
+    exerciseIds: ['goblet-squat', 'db-floor-press', 'db-one-arm-row', 'db-rdl', 'db-ohp', 'db-alt-curl', 'calf-raise', 'dead-bug']
   },
   {
     id: 'A',
@@ -71,4 +71,22 @@ export const WEEK_PLAN = [
   { day: 'Viernes', label: 'Full Body' },
   { day: 'Sábado', label: 'Descanso o actividad ligera' },
   { day: 'Domingo', label: 'Descanso' }
+]
+
+export const WARMUP = [
+  '1 minuto de marcha en el sitio',
+  '10 sentadillas sin peso',
+  '10 movimientos de cadera',
+  '10 círculos de brazos hacia adelante y 10 hacia atrás',
+  '10 flexiones contra la pared',
+  'Algunas repeticiones suaves de los primeros ejercicios'
+]
+
+export const PROGRAM = [
+  { week: 1, days: 2, goal: 'Aprender los movimientos' },
+  { week: 2, days: 2, goal: 'Mejorar la técnica' },
+  { week: 3, days: 3, goal: 'Adaptarse al volumen' },
+  { week: 4, days: 3, goal: 'Mejorar repeticiones' },
+  { week: 5, days: 3, goal: 'Progresar gradualmente' },
+  { week: 6, days: 3, goal: 'Evaluar resultados' }
 ]

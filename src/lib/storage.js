@@ -24,7 +24,7 @@ export const LIMIT_FIELDS = [
 
 /** Perfil inicial orientativo; todos los campos se pueden editar en la pantalla de perfil. */
 export const DEFAULT_PROFILE = Object.freeze({
-  age: 24,
+  age: 25,
   sex: 'male',
   heightCm: 165,
   goal: 'muscle',

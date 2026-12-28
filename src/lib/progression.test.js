@@ -268,12 +268,12 @@ describe('createActiveSession', () => {
     expect(press.sets[3]).toEqual({ weight: 7.5, reps: 8, done: false })
   })
 
-  it('la rutina Full Body arranca con 2 series por ejercicio', () => {
+  it('la rutina Full Body arranca con 2 series por ejercicio (1 en el curl)', () => {
     const active = createActiveSession(ROUTINE_MAP.FB, [], DEFAULT_LIMITS, at(5, 18))
     expect(active.routineId).toBe('FB')
     expect(active.exercises).toHaveLength(8)
     for (const entry of active.exercises) {
-      expect(entry.sets).toHaveLength(2)
+      expect(entry.sets).toHaveLength(entry.exerciseId === 'db-alt-curl' ? 1 : 2)
       expect(entry.sets.every((set) => set.done === false)).toBe(true)
     }
   })

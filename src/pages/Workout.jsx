@@ -20,7 +20,7 @@ import Modal from '../components/Modal.jsx'
 import NumberField from '../components/NumberField.jsx'
 import RestTimer from '../components/RestTimer.jsx'
 import { EQUIPMENT, getExercise, LOAD_TYPES, MUSCLES } from '../data/exercises.js'
-import { getRoutine } from '../data/routines.js'
+import { getRoutine, WARMUP } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
 import { formatClock, formatNumber, formatWeight } from '../lib/dates.js'
 import { unlockAudio, vibrate } from '../lib/feedback.js'
@@ -229,6 +229,17 @@ export default function Workout() {
             {doneSets} de {totalSets} series
           </span>
         </div>
+
+        {currentIndex === 0 && doneSets === 0 && (
+          <details className="info-card warmup">
+            <summary>Antes de empezar: calentamiento (5–8 min)</summary>
+            <ul>
+              {WARMUP.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </details>
+        )}
 
         <section className="workout-hero">
           <div className="workout-hero__art">
