@@ -7,6 +7,7 @@ import { formatShortDate } from '../lib/dates.js'
 import { formatRest, formatSetsGrouped, formatTarget } from '../lib/format.js'
 import { getMaxWeight, getProgression, loadUnitLabel } from '../lib/progression.js'
 import { getExerciseHistory } from '../lib/stats.js'
+import ExerciseArt from './ExerciseArt.jsx'
 import ExerciseImage from './ExerciseImage.jsx'
 import ExerciseVideo from './ExerciseVideo.jsx'
 import { getExerciseImage } from '../data/media.js'
@@ -18,11 +19,14 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
   const easier = exercise.easier ? getExercise(exercise.easier) : null
   const routinesWithExercise = ACTIVE_ROUTINES.filter((routine) => routine.exerciseIds.includes(exercise.id))
   const maxWeight = getMaxWeight(exercise, limits)
+  // Si la foto IA hace de portada del vídeo, arriba se muestra la ilustración
+  // para no repetir la misma imagen dos veces en la ficha.
+  const photoIsVideoPoster = Boolean(exercise.video && getExerciseImage(exercise.id))
 
   return (
     <div className="guide">
-      <div className={`guide__art ${getExerciseImage(exercise.id) ? 'guide__art--photo' : ''}`}>
-        <ExerciseImage exercise={exercise} />
+      <div className={`guide__art ${getExerciseImage(exercise.id) && !photoIsVideoPoster ? 'guide__art--photo' : ''}`}>
+        {photoIsVideoPoster ? <ExerciseArt art={exercise.art} name={exercise.name} /> : <ExerciseImage exercise={exercise} />}
       </div>
 
       <div className="guide__intro">

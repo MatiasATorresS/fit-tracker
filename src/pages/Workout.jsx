@@ -205,7 +205,7 @@ export default function Workout() {
         </button>
       </header>
       <div className="workout-progress" aria-hidden="true">
-        <span style={{ width: `${(inWarmup ? warmupTotalDone / totalWarmupItems : completeness) * 100}%` }} />
+        <span style={{ '--progress': inWarmup ? warmupTotalDone / totalWarmupItems : completeness }} />
       </div>
 
       <main className="workout-main">

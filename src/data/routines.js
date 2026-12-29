@@ -11,6 +11,8 @@ export const ROUTINES = [
     subtitle: 'Rutina principal · Lunes, miércoles y viernes',
     description:
       'Sesión de cuerpo completo de 9 ejercicios para repetir en días no consecutivos (lunes, miércoles y viernes, 45–60 min). Montaje inicial: dos mancuernas con 1,5 kg por lado (3 kg en discos + barra). Los discos de 2 kg quedan reservados para la progresión (4 kg en discos por mancuerna). Durante la primera semana realiza 2 sesiones y desde la segunda pasa a 3 si te recuperas bien.',
+    shortDescription:
+      '9 ejercicios en días no consecutivos (45–60 min). La primera semana, 2 sesiones; desde la segunda, 3 si te recuperas bien.',
     estimatedMin: 50,
     exerciseIds: [
       'goblet-squat',

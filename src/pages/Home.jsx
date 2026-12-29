@@ -80,7 +80,7 @@ export default function Home() {
               {activeDoneSets} de {activeTotalSets} series completadas. Siguiente: {activeExerciseName}.
             </p>
             <div className="progress-line" aria-hidden="true">
-              <span style={{ width: `${activeTotalSets ? (activeDoneSets / activeTotalSets) * 100 : 0}%` }} />
+              <span style={{ '--progress': activeTotalSets ? activeDoneSets / activeTotalSets : 0 }} />
             </div>
             <button type="button" className="btn btn--primary btn--lg btn--block" onClick={continueSession}>
               <Play size={18} fill="currentColor" aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function Home() {
           <div className="hero-card__body">
             <p className="eyebrow">{nextRoutine.name} · {nextRoutine.subtitle}</p>
             <h2 id="next-title">{nextRoutine.title}</h2>
-            <p className="hero-card__text">{nextRoutine.description}</p>
+            <p className="hero-card__text">{nextRoutine.shortDescription || nextRoutine.description}</p>
             <div className="meta-row">
               <span>
                 <Dumbbell size={15} aria-hidden="true" />
@@ -172,7 +172,7 @@ export default function Home() {
               <small> / {summary.week.goal}</small>
             </strong>
             <div className="progress-line progress-line--sm" aria-hidden="true">
-              <span style={{ width: `${weeklyPercent}%` }} />
+              <span style={{ '--progress': weeklyPercent / 100 }} />
             </div>
             <span className="stat-card__hint">{summary.week.remaining === 0 ? '¡Meta semanal completada!' : `Faltan ${summary.week.remaining} sesiones`}</span>
           </div>

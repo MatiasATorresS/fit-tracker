@@ -204,7 +204,7 @@ export default function Progress() {
                 <small> / {summary.week.goal}</small>
               </strong>
               <div className="progress-line progress-line--sm" aria-hidden="true">
-                <span style={{ width: `${Math.min(100, (summary.week.count / summary.week.goal) * 100)}%` }} />
+                <span style={{ '--progress': Math.min(1, summary.week.count / summary.week.goal) }} />
               </div>
               <span className="stat-card__hint">{summary.week.remaining === 0 ? '¡Meta completada!' : `Faltan ${summary.week.remaining} sesiones`}</span>
             </div>
