@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, Dumbbell, Search, X } from 'lucide-react'
-import ExerciseArt from '../components/ExerciseArt.jsx'
+import ExerciseImage from '../components/ExerciseImage.jsx'
 import { EQUIPMENT, EXERCISES, MUSCLES, MUSCLE_ORDER } from '../data/exercises.js'
+import { getExerciseImage } from '../data/media.js'
 import { formatTarget } from '../lib/format.js'
 
 const EQUIPMENT_ORDER = ['dumbbells', 'barbell', 'kettlebell', 'bodyweight']
@@ -131,8 +132,8 @@ export default function Library() {
         <div className="library-grid">
           {filtered.map((exercise) => (
             <Link key={exercise.id} to={`/biblioteca/${exercise.id}`} className="library-card">
-              <div className="library-card__art">
-                <ExerciseArt art={exercise.art} name={exercise.name} />
+              <div className={`library-card__art ${getExerciseImage(exercise.id) ? 'library-card__art--photo' : ''}`}>
+                <ExerciseImage exercise={exercise} />
               </div>
               <div className="library-card__body">
                 <div className="badge-row">

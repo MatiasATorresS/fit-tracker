@@ -7,7 +7,9 @@ import { formatShortDate } from '../lib/dates.js'
 import { formatRest, formatSetsGrouped, formatTarget } from '../lib/format.js'
 import { getMaxWeight, getProgression, loadUnitLabel } from '../lib/progression.js'
 import { getExerciseHistory } from '../lib/stats.js'
-import ExerciseArt from './ExerciseArt.jsx'
+import ExerciseImage from './ExerciseImage.jsx'
+import ExerciseVideo from './ExerciseVideo.jsx'
+import { getExerciseImage } from '../data/media.js'
 
 export default function ExerciseGuide({ exercise, onNavigate, hideName = false }) {
   const { sessions, limits } = useApp()
@@ -19,8 +21,8 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
 
   return (
     <div className="guide">
-      <div className="guide__art">
-        <ExerciseArt art={exercise.art} name={exercise.name} />
+      <div className={`guide__art ${getExerciseImage(exercise.id) ? 'guide__art--photo' : ''}`}>
+        <ExerciseImage exercise={exercise} />
       </div>
 
       <div className="guide__intro">
@@ -73,6 +75,15 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
           </p>
         )}
       </section>
+
+      {exercise.video && (
+        <section className="guide__section" aria-labelledby="video-title">
+          <h3 id="video-title" className="section-label">
+            Vídeo demostrativo
+          </h3>
+          <ExerciseVideo exercise={exercise} />
+        </section>
+      )}
 
       <section className="guide__section" aria-labelledby="pasos-title">
         <h3 id="pasos-title" className="section-label">

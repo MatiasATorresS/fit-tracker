@@ -8,7 +8,7 @@ PWA instalable para organizar y registrar rutinas de fuerza en casa con un set a
 
 - **Una rutina Full Body** para repetir tres veces por semana en días no consecutivos (por ejemplo, lunes, miércoles y viernes). Empieza con 2 series por ejercicio y cargas manejables; el cuarto día queda para más adelante.
 - **Perfil y peso corporal**: edad, sexo, estatura, objetivo, nivel, lugar de entrenamiento y frecuencia; registro de peso con peso inicial (50 kg), mediciones periódicas y gráfico de evolución.
-- **Biblioteca con 28 ejercicios**: 8 usados en la rutina actual (incluye calentamiento y guía de recuperación) y el resto como alternativas. Cada uno incluye ilustración de posición inicial y final, músculos trabajados, pasos, consejos técnicos, errores frecuentes, alternativas más fáciles y tu progresión personal.
+- **Biblioteca con 28 ejercicios**: 9 usados en la rutina actual (incluye calentamiento y guía de recuperación) y el resto como alternativas. Cada uno incluye ilustración de posición inicial y final, músculos trabajados, pasos, consejos técnicos, errores frecuentes, alternativas más fáciles y tu progresión personal. Los 9 ejercicios de Full Body tienen además una **imagen demostrativa generada con IA** y un **vídeo de YouTube integrado**.
 - **Sesión guiada**: pesos y repeticiones precargados, check por serie, añadir o quitar series, temporizador de descanso con sonido/vibración, pausa y reanudación, finalizar o descartar.
 - **Progresión conservadora**: carga inicial suave, foco en técnica y repeticiones, y subida de peso solo tras dos sesiones seguidas completando el tope en todas las series. Sin subidas automáticas.
 - **Historial y progreso**: últimas sesiones, estadísticas, gráfico semanal, evolución por ejercicio, récords personales y detalle de cada sesión.
@@ -27,9 +27,15 @@ PWA instalable para organizar y registrar rutinas de fuerza en casa con un set a
 | Sábado | Descanso o actividad ligera |
 | Domingo | Descanso |
 
-La misma sesión cada vez: sentadilla goblet, press de suelo, remo a una mano, peso muerto rumano, press de hombros, curl de bíceps, elevación de talones y dead bug. Entre 1 y 2 series por ejercicio, con calentamiento guiado de 5–8 minutos.
+La misma sesión cada vez: sentadilla goblet, press de pecho en suelo, remo a un brazo, peso muerto rumano, zancadas hacia atrás, press de hombros, curl de bíceps, elevaciones de pantorrillas y dead bug. Entre 1 y 2 series por ejercicio, con calentamiento guiado de 7–8 minutos, preparación específica de 2–4 minutos y vuelta a la calma.
 
-El programa dura 6 semanas: 2 días por semana en las semanas 1 y 2, y 3 días desde la semana 3.
+El programa dura 6 semanas: 2 días en la semana 1 y 3 días desde la semana 2 si te recuperas bien.
+
+## Imágenes y vídeos de los ejercicios
+
+- **Imágenes**: los 9 ejercicios de Full Body usan imágenes demostrativas generadas con IA (estilo fotográfico, gimnasio oscuro con acento lima), guardadas en `src/assets/exercises/` en formato WebP. Se incluyen en la app y en la caché del service worker, así que funcionan sin conexión. El resto de la biblioteca mantiene la ilustración SVG.
+- **Vídeos**: cada ejercicio de Full Body tiene un tutorial de YouTube en español (ID, título y canal en `src/data/exercises.js`). La ficha muestra la imagen como portada con un botón de reproducción; el reproductor (`youtube-nocookie.com`) solo se carga al pulsar y necesita conexión a internet. La app no contacta con YouTube hasta entonces.
+- Si una imagen no está disponible, se muestra automáticamente la ilustración SVG como respaldo.
 
 Las rutinas antiguas A, B y C se conservan internamente para poder mostrar sesiones ya registradas; la app siempre recomienda Full Body. No recomienda entrenar el mismo día ni el día siguiente al último entrenamiento: si decides hacerlo, te avisa y te permite continuar.
 
@@ -93,7 +99,7 @@ pnpm icons     # regenera los iconos PWA a partir de scripts/generate-icons.mjs
 - React Router 7 con `HashRouter`
 - `vite-plugin-pwa` + Workbox para manifest y service worker
 - `lucide-react` para iconografía
-- Ilustraciones SVG propias, sin recursos externos
+- Ilustraciones SVG propias e imágenes IA locales; el único recurso externo es el vídeo de YouTube, que solo se carga al pulsar reproducir
 - Vitest para la lógica de progresión, estadísticas y almacenamiento
 
 ### Estructura
@@ -104,9 +110,10 @@ fit-tracker/
 ├─ public/                        # iconos PWA, favicon y robots.txt
 ├─ scripts/generate-icons.mjs
 ├─ src/
-│  ├─ components/                 # UI reutilizable (guía, gráficos, temporizador, modal…)
+│  ├─ assets/exercises/           # imágenes IA (WebP) de los ejercicios de Full Body
+│  ├─ components/                 # UI reutilizable (guía, imagen, vídeo, gráficos, temporizador, modal…)
 │  ├─ context/AppContext.jsx      # estado global y acciones
-│  ├─ data/                       # ejercicios y rutinas
+│  ├─ data/                       # ejercicios, rutinas y mapa de imágenes
 │  ├─ lib/                        # progresión, estadísticas, almacenamiento y formato
 │  ├─ pages/                      # Inicio, Rutinas, Biblioteca, Progreso, Perfil, Sesión, Ajustes, Entrenamiento
 │  ├─ App.jsx

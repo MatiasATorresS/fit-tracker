@@ -14,7 +14,7 @@ import {
   TrendingUp,
   X
 } from 'lucide-react'
-import ExerciseArt from '../components/ExerciseArt.jsx'
+import ExerciseImage from '../components/ExerciseImage.jsx'
 import ExerciseGuide from '../components/ExerciseGuide.jsx'
 import Modal from '../components/Modal.jsx'
 import NumberField from '../components/NumberField.jsx'
@@ -350,7 +350,7 @@ export default function Workout() {
         <>
         <section className="workout-hero">
           <div className="workout-hero__art">
-            <ExerciseArt art={exercise.art} name={exercise.name} />
+            <ExerciseImage exercise={exercise} />
           </div>
           <div className="workout-hero__body">
             <div className="badge-row">
