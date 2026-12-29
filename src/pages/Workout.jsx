@@ -187,6 +187,22 @@ export default function Workout() {
   const prepCheckedCount = PREP_STEPS.filter((step) => checkedWarmup[`prep:${step.name}`]).length
   const totalWarmupItems = WARMUP_STEPS.length + PREP_STEPS.length
   const warmupTotalDone = warmupCheckedCount + prepCheckedCount
+  const allWarmupChecked = warmupTotalDone === totalWarmupItems
+
+  function toggleAllWarmup() {
+    if (allWarmupChecked) {
+      setCheckedWarmup({})
+      return
+    }
+    const next = {}
+    WARMUP_STEPS.forEach((step) => {
+      next[step.name] = true
+    })
+    PREP_STEPS.forEach((step) => {
+      next[`prep:${step.name}`] = true
+    })
+    setCheckedWarmup(next)
+  }
 
   return (
     <div className="workout">
@@ -254,6 +270,9 @@ export default function Workout() {
                 {warmupCheckedCount}/{WARMUP_STEPS.length}
               </span>
             </div>
+            <button type="button" className="btn btn--ghost btn--sm warmup-toggle" onClick={toggleAllWarmup}>
+              {allWarmupChecked ? 'Desmarcar todo' : 'Marcar todo'}
+            </button>
             <div className="set-rows">
               {WARMUP_STEPS.map((step, index) => {
                 const isChecked = Boolean(checkedWarmup[step.name])
@@ -396,9 +415,6 @@ export default function Workout() {
                 Series objetivo: {exercise.target.sets}
               </p>
             </div>
-            <button type="button" className="icon-button icon-button--sm" onClick={() => setGuideOpen(true)} aria-label="Ver guía del ejercicio">
-              <BookOpen size={17} />
-            </button>
           </div>
           <div className="set-head" aria-hidden="true">
             <span>Serie</span>
