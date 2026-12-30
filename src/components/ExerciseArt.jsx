@@ -424,7 +424,7 @@ function Panel({ frame, color, x, label }) {
       <line x1="10" y1="128" x2="120" y2="128" stroke={GROUND} strokeWidth="2.5" strokeLinecap="round" />
       {frame.pose && <Figure pose={frame.pose} color={color} />}
       {frame.equip}
-      <text x="65" y="147" textAnchor="middle" fontSize="9.5" fontWeight="700" letterSpacing="0.6" fill={CAPTION}>
+      <text x="65" y="147" textAnchor="middle" fontSize="9.5" fontWeight="800" letterSpacing="0.6" fill={CAPTION}>
         {label}
       </text>
     </g>

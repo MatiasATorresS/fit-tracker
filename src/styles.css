@@ -1,3 +1,28 @@
+/* Inter autoalojada (subconjunto latin): 400, 600 y 800. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-800-normal.woff2') format('woff2');
+}
+
 :root {
   color-scheme: dark;
   --bg: #080c11;
@@ -21,9 +46,12 @@
   --danger-soft: rgba(255, 107, 107, 0.12);
   --routine-accent: var(--accent);
   --routine-rgb: var(--accent-rgb);
+  /* Escala de forma y tipografía: 12/14/17/24/32 px y radios 10/18/999 px. */
+  --radius-sm: 10px;
   --radius: 18px;
+  --radius-pill: 999px;
   --app-max: 720px;
-  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.26);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.3);
   --font: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Escala de apilamiento: solo cabeceras fijas y overlays reales usan z-index. */
@@ -68,14 +96,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
-  background:
-    radial-gradient(900px 520px at 50% -160px, rgba(215, 255, 63, 0.07), transparent 65%),
-    radial-gradient(700px 420px at 110% 10%, rgba(103, 216, 255, 0.055), transparent 60%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1.0625rem;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -88,6 +112,11 @@ h3,
 h4,
 p {
   margin-top: 0;
+}
+
+strong,
+b {
+  font-weight: 800;
 }
 
 h1,
@@ -134,7 +163,7 @@ svg {
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: -4px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -142,10 +171,10 @@ svg {
 }
 
 .eyebrow {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: var(--text-3);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -159,13 +188,13 @@ svg {
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 10px 18px;
+  padding: 12px 16px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: 18px;
   background: transparent;
   color: var(--text);
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -226,16 +255,16 @@ svg {
 
 .btn--lg {
   min-height: 54px;
-  padding: 14px 22px;
-  border-radius: 16px;
-  font-size: 1rem;
+  padding: 16px 24px;
+  border-radius: 18px;
+  font-size: 1.0625rem;
 }
 
 .btn--sm {
   min-height: 44px;
-  padding: 7px 13px;
-  border-radius: 11px;
-  font-size: 0.84rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.875rem;
 }
 
 .btn--block {
@@ -251,7 +280,7 @@ svg {
   height: 44px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 18px;
   background: var(--surface-2);
   color: var(--text-2);
   text-decoration: none;
@@ -269,7 +298,7 @@ svg {
 .icon-button--sm {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .text-link {
@@ -277,12 +306,12 @@ svg {
   align-items: center;
   gap: 4px;
   min-height: 44px;
-  padding: 10px 4px;
+  padding: 12px 4px;
   border: 0;
   background: none;
   color: var(--text-2);
-  font-size: 0.84rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
@@ -298,15 +327,15 @@ svg {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   max-width: 100%;
-  padding: 5px 11px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-2);
-  font-size: 0.76rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
   white-space: nowrap;
@@ -341,7 +370,6 @@ svg {
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
   animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
@@ -356,17 +384,17 @@ svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  border-radius: 8px;
-  font-size: 0.71rem;
-  font-weight: 700;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -386,14 +414,14 @@ svg {
   flex-wrap: wrap;
   gap: 8px 16px;
   color: var(--text-2);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .meta-row > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .progress-line {
@@ -436,12 +464,12 @@ svg {
 .storage-banner {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 16px;
+  gap: 8px;
+  padding: 12px 16px;
   background: rgba(255, 177, 92, 0.14);
   border-bottom: 1px solid rgba(255, 177, 92, 0.28);
   color: #ffd3a1;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -454,7 +482,8 @@ svg {
   justify-content: space-between;
   gap: 12px;
   padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 12px;
-  background: linear-gradient(180deg, rgba(8, 12, 17, 0.96) 62%, rgba(8, 12, 17, 0));
+  background: rgba(8, 12, 17, 0.94);
+  border-bottom: 1px solid var(--border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -462,7 +491,7 @@ svg {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 44px;
   color: var(--text);
   text-decoration: none;
@@ -475,13 +504,13 @@ svg {
   flex: none;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--accent);
   color: var(--accent-ink);
 }
 
 .brand__text {
-  font-size: 1.12rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -519,10 +548,10 @@ svg {
   justify-content: center;
   gap: 4px;
   min-height: 54px;
-  border-radius: 14px;
+  border-radius: 18px;
   color: var(--text-3);
-  font-size: 0.67rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
   transition: color 0.15s ease, background 0.15s ease;
@@ -536,26 +565,26 @@ svg {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding-top: 6px;
+  gap: 24px;
+  padding-top: 8px;
 }
 
 .page-heading {
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .page-heading h1 {
   margin: 0;
-  font-size: clamp(1.65rem, 7vw, 2.1rem);
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .page-heading__sub {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   max-width: 58ch;
   color: var(--text-2);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -563,13 +592,13 @@ svg {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  gap: 3px;
+  gap: 4px;
   min-height: 44px;
-  margin-left: -6px;
-  padding: 8px 6px 8px 2px;
+  margin-left: -8px;
+  padding: 8px 8px 8px 4px;
   color: var(--text-2);
-  font-size: 0.86rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -592,20 +621,20 @@ svg {
 
 .section__head h2 {
   margin: 0;
-  font-size: 1.08rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
 }
 
 .section__hint {
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .section-label {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--text-3);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -614,8 +643,8 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 40px 22px;
+  gap: 12px;
+  padding: 32px 24px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   text-align: center;
@@ -624,7 +653,6 @@ svg {
 .empty-state--card {
   background: var(--surface);
   border-style: solid;
-  box-shadow: var(--shadow-card);
 }
 
 .empty-state__icon {
@@ -642,40 +670,40 @@ svg {
 .empty-state h1,
 .empty-state h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
 }
 
 .empty-state p {
   margin: 0 0 8px;
   max-width: 38ch;
   color: var(--text-2);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .info-card {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 15px 16px;
+  padding: 16px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.025);
   color: var(--text-2);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .info-card > svg {
   flex: none;
-  margin-top: 1px;
+  margin-top: 4px;
   color: var(--accent);
 }
 
 .info-card strong {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .info-card p {
@@ -684,7 +712,7 @@ svg {
 
 .info-card ul {
   margin: 4px 0 8px;
-  padding-left: 18px;
+  padding-left: 16px;
 }
 
 .info-card li strong {
@@ -708,11 +736,11 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
+  gap: 16px;
+  padding: 16px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--surface-2), var(--surface));
+  background: var(--surface-2);
   color: var(--text);
   text-decoration: none;
   transition: border-color 0.15s ease, transform 0.12s ease;
@@ -728,13 +756,13 @@ svg {
 
 .alt-card__eyebrow {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
 }
 
 .alt-card strong {
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 
 .alt-card > svg {
@@ -751,24 +779,24 @@ svg {
   z-index: var(--z-toast);
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   width: min(calc(100% - 28px), 560px);
-  padding: 12px 12px 12px 15px;
+  padding: 12px 12px 12px 16px;
   border: 1px solid var(--border-strong);
-  border-radius: 16px;
+  border-radius: 18px;
   background: rgba(24, 34, 47, 0.97);
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-overlay);
   transform: translateX(-50%);
   animation: toast-in 0.22s ease;
 }
 
 .toast > svg {
   flex: none;
-  margin-top: 1px;
+  margin-top: 4px;
   color: var(--text-2);
 }
 
@@ -795,10 +823,10 @@ svg {
   flex: none;
   width: 28px;
   height: 28px;
-  margin: -3px -2px -3px 2px;
+  margin: -4px -4px -4px 4px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-3);
   cursor: pointer;
@@ -834,32 +862,14 @@ svg {
   isolation: isolate;
   overflow: hidden;
   border: 1px solid rgba(var(--routine-rgb), 0.22);
-  border-radius: 24px;
-  background:
-    radial-gradient(120% 130% at 100% 0%, rgba(var(--routine-rgb), 0.17), transparent 56%),
-    linear-gradient(160deg, #17222f 0%, #101821 62%, #0d141c 100%);
-  box-shadow: var(--shadow-card);
-}
-
-.hero-card::after {
-  content: '';
-  position: absolute;
-  top: -70px;
-  right: -50px;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--routine-rgb), 0.13), transparent 68%);
-  pointer-events: none;
+  border-radius: 18px;
+  background: var(--surface-2);
 }
 
 .hero-card--rest {
   --routine-accent: var(--blue);
   --routine-rgb: var(--blue-rgb);
   border-color: var(--border);
-  background:
-    radial-gradient(120% 130% at 100% 0%, rgba(103, 216, 255, 0.1), transparent 55%),
-    linear-gradient(160deg, #151f2b 0%, #101821 70%);
 }
 
 .hero-card--active {
@@ -872,13 +882,13 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 16px 18px 0;
+  gap: 12px;
+  padding: 16px 16px 0;
 }
 
 .hero-card__date {
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -888,20 +898,21 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px 18px 20px;
+  padding: 16px 16px 24px;
 }
 
 .hero-card__body h2 {
   margin: 0;
-  font-size: clamp(1.55rem, 6.8vw, 2rem);
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1.08;
 }
 
 .hero-card__text {
   margin: 0;
+  max-width: 62ch;
   color: var(--text-2);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -912,7 +923,7 @@ svg {
 .hero-card__actions {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   margin-top: 4px;
 }
 
@@ -923,10 +934,10 @@ svg {
   gap: 4px;
   align-self: center;
   min-height: 44px;
-  padding: 10px 8px;
+  padding: 12px 8px;
   color: var(--text-2);
-  font-size: 0.83rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -937,7 +948,7 @@ svg {
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .stat-grid--four {
@@ -950,17 +961,14 @@ svg {
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
-  padding: 14px 15px;
+  padding: 16px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: linear-gradient(170deg, var(--surface-2), var(--surface));
+  background: var(--surface);
 }
 
 .stat-card--week {
   grid-column: 1 / -1;
-  background:
-    radial-gradient(90% 130% at 100% 0%, rgba(var(--accent-rgb), 0.12), transparent 58%),
-    linear-gradient(170deg, var(--surface-2), var(--surface));
 }
 
 .stat-grid--four .stat-card--week {
@@ -973,51 +981,51 @@ svg {
   justify-content: center;
   width: 34px;
   height: 34px;
-  margin-bottom: 6px;
-  border-radius: 11px;
+  margin-bottom: 8px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.055);
   color: var(--accent);
 }
 
 .stat-card__label {
   color: var(--text-3);
-  font-size: 0.74rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .stat-card__value {
   color: var(--text);
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
 
 .stat-card__value--sm {
-  font-size: 1.18rem;
+  font-size: 1.0625rem;
 }
 
 .stat-card__value small {
   color: var(--text-3);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
 }
 
 .stat-card__hint {
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 
 .stat-card .progress-line {
-  margin: 4px 0 2px;
+  margin: 4px 0 4px;
 }
 
 .onboarding-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1036,10 +1044,10 @@ svg {
   flex: none;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -1048,7 +1056,7 @@ svg {
 }
 
 .onboarding-list p {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 
 .routine-strip {
@@ -1061,9 +1069,9 @@ svg {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 13px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
@@ -1073,7 +1081,7 @@ svg {
 .routine-mini:hover,
 .routine-mini.is-next {
   border-color: rgba(var(--routine-rgb), 0.34);
-  background: linear-gradient(100deg, rgba(var(--routine-rgb), 0.075), var(--surface) 62%);
+  background: var(--surface-2);
 }
 
 .routine-mini__letter {
@@ -1083,10 +1091,10 @@ svg {
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(var(--routine-rgb), 0.14);
   color: var(--routine-accent);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 800;
 }
 
@@ -1098,23 +1106,23 @@ svg {
 }
 
 .routine-mini strong {
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .routine-mini div span {
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .routine-mini__tag {
   flex: none;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: rgba(var(--routine-rgb), 0.14);
   color: var(--routine-accent);
-  font-size: 0.68rem;
-  font-weight: 750;
+  font-size: 0.75rem;
+  font-weight: 800;
 }
 
 .list-card {
@@ -1128,8 +1136,8 @@ svg {
 .history-row {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 13px 14px;
+  gap: 12px;
+  padding: 12px 16px;
   color: var(--text);
   text-decoration: none;
   transition: background 0.15s ease;
@@ -1154,10 +1162,10 @@ svg {
   flex: none;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(var(--routine-rgb), 0.14);
   color: var(--routine-accent);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
@@ -1172,7 +1180,7 @@ svg {
 .list-row__main strong,
 .history-row__main strong {
   overflow: hidden;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1180,7 +1188,7 @@ svg {
 .list-row__main span,
 .history-row__main span {
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .list-row__side,
@@ -1193,13 +1201,13 @@ svg {
 
 .list-row__side strong,
 .history-row__side strong {
-  font-size: 0.84rem;
+  font-size: 0.875rem;
 }
 
 .list-row__side span,
 .history-row__side span {
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
 .list-row__chevron,
@@ -1213,20 +1221,17 @@ svg {
 .routine-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .routine-card {
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  padding: 18px;
+  gap: 12px;
+  padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 22px;
-  background:
-    radial-gradient(90% 110% at 100% 0%, rgba(var(--routine-rgb), 0.1), transparent 55%),
-    linear-gradient(165deg, var(--surface-2), var(--surface) 72%);
-  box-shadow: var(--shadow-card);
+  border-radius: 18px;
+  background: var(--surface);
 }
 
 .routine-card.is-next {
@@ -1236,7 +1241,7 @@ svg {
 .routine-card__head {
   display: flex;
   align-items: flex-start;
-  gap: 13px;
+  gap: 12px;
 }
 
 .routine-card__letter {
@@ -1246,11 +1251,11 @@ svg {
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 15px;
+  border-radius: 18px;
   background: rgba(var(--routine-rgb), 0.14);
   color: var(--routine-accent);
-  font-size: 1.25rem;
-  font-weight: 850;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 .routine-card__letter--lg {
@@ -1269,7 +1274,7 @@ svg {
 
 .routine-card__title h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.15;
 }
@@ -1277,42 +1282,42 @@ svg {
 .routine-card__title p {
   margin: 0;
   color: var(--text-3);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 .routine-card__desc {
   margin: 0;
   color: var(--text-2);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
 .muscle-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .muscle-list--compact {
-  gap: 5px;
+  gap: 4px;
 }
 
 .muscle-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-2);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .muscle-list--compact .muscle-chip {
-  padding: 3px 8px;
-  font-size: 0.69rem;
+  padding: 4px 8px;
+  font-size: 0.75rem;
 }
 
 .muscle-chip--primary {
@@ -1323,39 +1328,36 @@ svg {
 
 .muscle-chip em {
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   opacity: 0.75;
 }
 
 .routine-card__actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-top: 2px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .routine-hero {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px 18px;
+  gap: 16px;
+  padding: 24px 16px;
   border: 1px solid rgba(var(--routine-rgb), 0.26);
-  border-radius: 24px;
-  background:
-    radial-gradient(100% 120% at 100% 0%, rgba(var(--routine-rgb), 0.17), transparent 55%),
-    linear-gradient(160deg, #17222f, #101821 72%);
-  box-shadow: var(--shadow-card);
+  border-radius: 18px;
+  background: var(--surface-2);
 }
 
 .routine-hero__head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .routine-hero__head h1 {
   margin: 0;
-  font-size: clamp(1.45rem, 6vw, 1.9rem);
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1.1;
 }
@@ -1363,7 +1365,7 @@ svg {
 .routine-hero__desc {
   margin: 0;
   color: var(--text-2);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -1380,9 +1382,9 @@ svg {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px;
+  padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
@@ -1398,8 +1400,8 @@ svg {
   flex: none;
   width: 26px;
   color: var(--text-3);
-  font-size: 0.74rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
@@ -1408,31 +1410,31 @@ svg {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
 }
 
 .exercise-row__main strong {
-  font-size: 0.93rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.25;
 }
 
 .exercise-row__main > span {
   color: var(--text-3);
-  font-size: 0.77rem;
+  font-size: 0.875rem;
 }
 
 .exercise-row__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 12px;
-  margin-top: 3px;
+  gap: 4px 12px;
+  margin-top: 4px;
 }
 
 .exercise-row__meta em {
   color: var(--text-2);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-style: normal;
   font-weight: 600;
 }
@@ -1447,11 +1449,11 @@ svg {
 .search-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 50px;
-  padding: 0 12px 0 15px;
+  padding: 0 12px 0 16px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 18px;
   background: var(--surface);
   color: var(--text-3);
   transition: border-color 0.15s ease;
@@ -1469,7 +1471,7 @@ svg {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: 0.94rem;
+  font-size: 0.875rem;
 }
 
 .search-box input::placeholder {
@@ -1489,7 +1491,7 @@ svg {
   height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-2);
   cursor: pointer;
@@ -1498,23 +1500,23 @@ svg {
 .filter-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-top: -10px;
+  gap: 8px;
+  margin-top: -12px;
 }
 
 .filter-group__label {
   color: var(--text-3);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .chip-scroll {
   display: flex;
-  gap: 7px;
-  margin: 0 -18px;
-  padding: 2px 18px 4px;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 4px 16px 4px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -1528,15 +1530,15 @@ svg {
   display: inline-flex;
   align-items: center;
   flex: none;
-  gap: 5px;
+  gap: 4px;
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-2);
-  font-size: 0.8rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -1552,17 +1554,17 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   margin-top: -8px;
   color: var(--text-3);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .library-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-  gap: 11px;
+  gap: 12px;
 }
 
 .library-card {
@@ -1571,7 +1573,7 @@ svg {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: linear-gradient(170deg, var(--surface-2), var(--surface));
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
   transition: border-color 0.15s ease, transform 0.12s ease;
@@ -1588,9 +1590,7 @@ svg {
 .library-card__art {
   aspect-ratio: 4 / 3;
   padding: 8px 8px 0;
-  background:
-    radial-gradient(80% 90% at 50% 10%, rgba(var(--accent-rgb), 0.09), transparent 70%),
-    rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.02);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1603,21 +1603,21 @@ svg {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
-  padding: 11px 12px 12px;
+  gap: 8px;
+  padding: 12px 12px 12px;
 }
 
 .library-card__body h2 {
   margin: 0;
-  font-size: 0.93rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
   line-height: 1.22;
 }
 
 .library-card__muscles {
   margin: 0;
   color: var(--text-3);
-  font-size: 0.73rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -1625,31 +1625,29 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
   color: var(--text-3);
 }
 
 .library-card__foot .pill {
   padding: 4px 8px;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
 }
 
 .guide {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .guide__art {
   overflow: hidden;
   padding: 12px 12px 0;
   border: 1px solid var(--border);
-  border-radius: 22px;
-  background:
-    radial-gradient(70% 90% at 50% 15%, rgba(var(--accent-rgb), 0.1), transparent 70%),
-    linear-gradient(165deg, var(--surface-2), var(--surface));
+  border-radius: 18px;
+  background: var(--surface);
 }
 
 .guide__art .exercise-art {
@@ -1660,20 +1658,21 @@ svg {
 .guide__intro {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .guide__name {
   margin: 0;
-  font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .guide__summary {
   margin: 0;
+  max-width: 62ch;
   color: var(--text-2);
-  font-size: 0.94rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -1686,47 +1685,47 @@ svg {
 .guide__stats > div {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 11px 12px;
+  gap: 4px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 18px;
   background: var(--surface);
 }
 
 .guide__stats span {
   color: var(--text-3);
-  font-size: 0.7rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .guide__stats strong {
-  font-size: 0.95rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
 }
 
 .guide__section {
-  padding-top: 2px;
+  padding-top: 4px;
 }
 
 .guide__equipment-note {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  margin: 10px 0 0;
+  gap: 8px;
+  margin: 12px 0 0;
   color: var(--text-3);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .guide__equipment-note svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .step-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1735,10 +1734,10 @@ svg {
 .step-list li {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 12px 13px;
+  gap: 12px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 18px;
   background: var(--surface);
 }
 
@@ -1749,24 +1748,24 @@ svg {
   flex: none;
   width: 25px;
   height: 25px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   font-weight: 800;
 }
 
 .step-list p {
-  margin: 1px 0 0;
+  margin: 4px 0 0;
   color: var(--text-2);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .tip-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1775,15 +1774,15 @@ svg {
 .tip-list li {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
+  gap: 8px;
   color: var(--text-2);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .tip-list svg {
   flex: none;
-  margin-top: 3px;
+  margin-top: 4px;
   color: var(--accent);
 }
 
@@ -1798,26 +1797,24 @@ svg {
 
 .guide__routines a.pill {
   min-height: 44px;
-  padding-inline: 14px;
+  padding-inline: 16px;
 }
 
 .guide__footnote {
   margin: 0;
   color: var(--text-3);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .progress-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 16px;
   border: 1px solid rgba(var(--routine-rgb), 0.26);
   border-radius: var(--radius);
-  background:
-    radial-gradient(90% 120% at 100% 0%, rgba(var(--routine-rgb), 0.1), transparent 60%),
-    var(--surface);
+  background: var(--surface);
 }
 
 .progress-card--go_up,
@@ -1832,7 +1829,7 @@ svg {
 .progress-card__head {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 12px;
 }
 
 .progress-card__icon {
@@ -1842,31 +1839,31 @@ svg {
   flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
 }
 
 .progress-card__eyebrow {
-  margin: 0 0 2px;
+  margin: 0 0 4px;
   color: var(--text-3);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .progress-card__head h3 {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
   line-height: 1.3;
 }
 
 .progress-card__detail {
   margin: 0;
   color: var(--text-2);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1874,12 +1871,12 @@ svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
+  gap: 8px 12px;
 }
 
 .progress-card__rule {
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -1897,9 +1894,9 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 10px;
   background: var(--surface);
 }
 
@@ -1910,18 +1907,18 @@ svg {
 }
 
 .mini-history strong {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .mini-history span {
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
 .mini-history p {
   margin: 0;
   color: var(--text-2);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-align: right;
 }
@@ -1934,7 +1931,7 @@ svg {
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 18px;
   background: rgba(0, 0, 0, 0.22);
 }
 
@@ -1942,15 +1939,15 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 8px 6px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 8px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-3);
-  font-size: 0.8rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -1958,19 +1955,18 @@ svg {
 .tabs__item.is-active {
   background: var(--surface-3);
   color: var(--text);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .tab-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .tab-panel__intro {
   margin: -4px 0 0;
   color: var(--text-2);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1981,7 +1977,7 @@ svg {
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: linear-gradient(170deg, var(--surface-2), var(--surface));
+  background: var(--surface);
 }
 
 .panel-card__head {
@@ -1998,30 +1994,30 @@ svg {
 
 .panel-card__head h2 {
   margin: 0;
-  font-size: 1.06rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
 }
 
 .panel-card__text {
   margin: 0;
   color: var(--text-2);
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
 .panel-card__note {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   color: var(--text-3);
-  font-size: 0.77rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .panel-card__note svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .panel-card__icon {
@@ -2031,35 +2027,35 @@ svg {
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
 }
 
 .panel-card--danger {
   border-color: rgba(255, 107, 107, 0.24);
-  background: linear-gradient(170deg, rgba(255, 107, 107, 0.07), var(--surface) 65%);
+  background: var(--surface);
 }
 
 .segmented {
   display: inline-flex;
   flex: none;
-  gap: 2px;
-  padding: 3px;
+  gap: 4px;
+  padding: 4px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.22);
 }
 
 .segmented button {
-  min-height: 30px;
-  padding: 5px 10px;
+  min-height: 44px;
+  padding: 4px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-3);
-  font-size: 0.74rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -2093,8 +2089,8 @@ svg {
 
 .chart__goal-label {
   fill: var(--accent);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .chart__bar {
@@ -2112,25 +2108,25 @@ svg {
 
 .chart__value {
   fill: var(--text-2);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .chart__label {
   fill: var(--text-3);
-  font-size: 9.5px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
 .chart__unit {
   fill: var(--text-3);
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
 .chart__tick {
   fill: var(--text-3);
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -2150,31 +2146,31 @@ svg {
 
 .chart__point-value {
   fill: var(--text);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .chart-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: rgba(0, 0, 0, 0.18);
 }
 
 .chart-card__head h3 {
   margin: 0;
-  font-size: 0.98rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
 }
 
 .record-row {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 12px 14px;
+  gap: 12px;
+  padding: 12px 16px;
 }
 
 .record-row__icon {
@@ -2184,7 +2180,7 @@ svg {
   flex: none;
   width: 34px;
   height: 34px;
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -2198,30 +2194,30 @@ svg {
 
 .record-row__main strong {
   overflow: hidden;
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .record-row__main span {
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
 .record-row__value {
   flex: none;
   color: var(--accent);
-  font-size: 0.82rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
   text-align: right;
 }
 
 .progress-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 13px 14px;
+  padding: 12px 16px;
   border: 0;
   background: transparent;
   color: var(--text);
@@ -2242,13 +2238,13 @@ svg {
 }
 
 .progress-row__main strong {
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .progress-row__main span {
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -2263,8 +2259,8 @@ svg {
 .delta {
   padding: 4px 8px;
   border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 750;
+  font-size: 0.75rem;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -2295,25 +2291,25 @@ svg {
 .session-exercises {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .session-exercise {
-  gap: 11px;
-  padding: 14px;
+  gap: 12px;
+  padding: 16px;
 }
 
 .session-exercise__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .session-exercise__name {
   color: var(--text);
-  font-size: 0.94rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -2322,36 +2318,36 @@ svg {
 }
 
 .session-exercise__head p {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .set-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .set-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.18);
   color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .set-chip em {
   color: var(--text-3);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- Ajustes ---------- */
@@ -2363,25 +2359,25 @@ svg {
 .settings-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
 }
 
 .limits-form {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 12px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .field__label {
   color: var(--text-2);
-  font-size: 0.82rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .field__input-wrap {
@@ -2389,9 +2385,9 @@ svg {
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  padding: 0 13px;
+  padding: 0 12px;
   border: 1px solid var(--border-strong);
-  border-radius: 13px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.22);
   transition: border-color 0.15s ease;
 }
@@ -2408,31 +2404,31 @@ svg {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: 1.05rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .field__suffix {
   color: var(--text-3);
-  font-size: 0.82rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .field__hint {
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
 .form-error {
   margin: 0;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border: 1px solid rgba(255, 107, 107, 0.28);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--danger-soft);
   color: #ffadad;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.45;
 }
@@ -2445,8 +2441,8 @@ svg {
 .switch-row {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 0;
+  gap: 12px;
+  padding: 12px 0;
 }
 
 .switch-row + .switch-row {
@@ -2460,7 +2456,7 @@ svg {
   flex: none;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-2);
 }
@@ -2473,32 +2469,45 @@ svg {
 }
 
 .switch-row__text strong {
-  font-size: 0.87rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .switch-row__text span {
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
 }
 
+/* Área táctil de 56×44 px con la pista visual de 48×28 px centrada. */
 .switch {
   position: relative;
   flex: none;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.switch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 48px;
   height: 28px;
-  padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   background: var(--surface-3);
-  cursor: pointer;
+  transform: translate(-50%, -50%);
   transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .switch span {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 12px;
+  left: 7px;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -2506,7 +2515,7 @@ svg {
   transition: transform 0.18s ease, background 0.18s ease;
 }
 
-.switch.is-on {
+.switch.is-on::before {
   border-color: var(--accent);
   background: var(--accent);
 }
@@ -2519,7 +2528,7 @@ svg {
 .install-steps {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2528,27 +2537,27 @@ svg {
 .install-steps li {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
+  gap: 4px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.16);
 }
 
 .install-steps strong {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .install-steps span {
   color: var(--text-2);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .settings-version {
   margin: 4px 0 0;
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -2561,7 +2570,7 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 16px;
   background: rgba(2, 5, 9, 0.72);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
@@ -2581,9 +2590,9 @@ svg {
   max-height: min(88dvh, 760px);
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: 24px;
-  background: linear-gradient(170deg, #182330, #111923 60%);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-overlay);
   animation: modal-in 0.2s ease;
 }
 
@@ -2594,7 +2603,7 @@ svg {
 .modal--sheet {
   max-width: var(--app-max);
   max-height: 90dvh;
-  border-radius: 24px 24px 0 0;
+  border-radius: 18px 18px 0 0;
   border-bottom: 0;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   animation: sheet-in 0.24s ease;
@@ -2605,7 +2614,7 @@ svg {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 18px 12px;
+  padding: 16px 16px 12px;
 }
 
 .modal__header .eyebrow {
@@ -2614,7 +2623,7 @@ svg {
 
 .modal__title {
   margin: 0;
-  font-size: 1.22rem;
+  font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -2622,15 +2631,15 @@ svg {
 .modal__body {
   flex: 1;
   overflow-y: auto;
-  padding: 4px 18px 18px;
+  padding: 4px 16px 16px;
   -webkit-overflow-scrolling: touch;
 }
 
 .modal__footer {
   display: flex;
   justify-content: flex-end;
-  gap: 9px;
-  padding: 12px 18px 16px;
+  gap: 8px;
+  padding: 12px 16px 16px;
   border-top: 1px solid var(--border);
   background: rgba(8, 12, 17, 0.45);
 }
@@ -2640,9 +2649,9 @@ svg {
 }
 
 .modal-text {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--text-2);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.55;
 }
 
@@ -2705,15 +2714,15 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface-2);
   color: var(--text-2);
-  font-size: 0.82rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -2738,13 +2747,13 @@ svg {
 
 .workout-top__center span {
   color: var(--text-3);
-  font-size: 0.68rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .workout-top__center strong {
-  font-size: 1.08rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
@@ -2769,15 +2778,15 @@ svg {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   padding: 14px 16px calc(196px + env(safe-area-inset-bottom, 0px));
 }
 
 .workout-pills {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin: 0 -16px;
-  padding: 2px 16px 4px;
+  padding: 4px 16px 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -2795,11 +2804,11 @@ svg {
   height: 44px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--text-3);
-  font-size: 0.8rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -2824,32 +2833,28 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   color: var(--text-3);
-  font-size: 0.75rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .workout-hero {
   display: grid;
   grid-template-columns: 108px minmax(0, 1fr);
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 20px;
-  background:
-    radial-gradient(90% 120% at 100% 0%, rgba(var(--accent-rgb), 0.085), transparent 58%),
-    linear-gradient(165deg, var(--surface-2), var(--surface));
+  border-radius: 18px;
+  background: var(--surface);
 }
 
 .workout-hero__art {
   overflow: hidden;
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  background:
-    radial-gradient(80% 80% at 50% 20%, rgba(var(--accent-rgb), 0.12), transparent 70%),
-    rgba(0, 0, 0, 0.2);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .workout-hero__art .exercise-art {
@@ -2861,13 +2866,13 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
 }
 
 .workout-hero__body h1 {
   margin: 0;
-  font-size: clamp(1.18rem, 5.2vw, 1.5rem);
+  font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.12;
 }
@@ -2875,18 +2880,18 @@ svg {
 .workout-targets {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .workout-targets .pill {
   padding: 4px 8px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .workout-guide-link {
-  padding: 10px 0;
+  padding: 12px 0;
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 
 .warmup-toggle {
@@ -2896,24 +2901,24 @@ svg {
 .coach-note {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 11px 12px;
+  gap: 12px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-2);
 }
 
 .coach-note > svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--text-3);
 }
 
 .coach-note p {
   flex: 1;
   margin: 0;
-  font-size: 0.81rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -2923,9 +2928,9 @@ svg {
 
 .coach-note__prev {
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .coach-note__more {
@@ -2935,10 +2940,10 @@ svg {
   flex: none;
   width: 44px;
   height: 44px;
-  margin: -10px -10px -10px 0;
+  margin: -12px -12px -12px 0;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-3);
   cursor: pointer;
@@ -2983,32 +2988,31 @@ svg {
 .sets-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px 12px 12px;
+  gap: 12px;
+  padding: 16px 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--surface);
-  box-shadow: var(--shadow-card);
 }
 
 .sets-card__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  padding: 0 2px;
+  gap: 12px;
+  padding: 0 4px;
 }
 
 .sets-card__head h2 {
-  margin: 0 0 2px;
-  font-size: 0.98rem;
-  font-weight: 750;
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
+  font-weight: 800;
 }
 
 .sets-card__head p {
   margin: 0;
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -3017,14 +3021,14 @@ svg {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .set-head {
-  padding: 0 2px;
+  padding: 0 4px;
   color: var(--text-3);
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.07em;
   text-align: center;
   text-transform: uppercase;
@@ -3032,19 +3036,19 @@ svg {
 
 .set-head span:first-child {
   text-align: left;
-  padding-left: 5px;
+  padding-left: 4px;
 }
 
 .set-rows {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
 .set-row {
-  padding: 7px 4px;
+  padding: 8px 4px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 18px;
   background: rgba(0, 0, 0, 0.18);
   transition: border-color 0.18s ease, background 0.18s ease;
 }
@@ -3056,8 +3060,8 @@ svg {
 
 .set-row__num {
   color: var(--text-3);
-  font-size: 0.82rem;
-  font-weight: 750;
+  font-size: 0.875rem;
+  font-weight: 800;
   text-align: center;
 }
 
@@ -3072,11 +3076,11 @@ svg {
   justify-content: center;
   min-height: 42px;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.025);
   color: var(--text-3);
-  font-size: 0.72rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .number-field {
@@ -3086,7 +3090,7 @@ svg {
   height: 46px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: 11px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.24);
   transition: border-color 0.15s ease, opacity 0.15s ease;
 }
@@ -3139,13 +3143,13 @@ svg {
   width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 0 2px;
+  padding: 0 4px;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: 0.98rem;
-  font-weight: 750;
+  font-size: 1.0625rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   text-align: center;
   -moz-appearance: textfield;
@@ -3161,8 +3165,8 @@ svg {
   position: absolute;
   right: 4px;
   color: var(--text-3);
-  font-size: 0.62rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
   pointer-events: none;
 }
 
@@ -3172,10 +3176,10 @@ svg {
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin-left: 2px;
+  margin-left: 4px;
   padding: 0;
   border: 1.5px solid var(--border-strong);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.035);
   color: var(--text-3);
   cursor: pointer;
@@ -3196,35 +3200,35 @@ svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  padding: 2px 2px 0;
+  gap: 8px 8px;
+  padding: 4px 4px 0;
 }
 
 .sets-card__foot .btn {
-  padding-inline: 9px;
+  padding-inline: 8px;
   color: var(--text-2);
 }
 
 .sets-card__hint {
   margin-left: auto;
   color: var(--text-3);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   text-align: right;
 }
 
 .workout-tip {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  padding: 2px 4px;
+  gap: 8px;
+  padding: 4px 4px;
   color: var(--text-3);
-  font-size: 0.79rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .workout-tip svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--blue);
 }
 
@@ -3239,7 +3243,7 @@ svg {
   z-index: var(--z-workout-footer);
   display: grid;
   grid-template-columns: 1fr 1.25fr;
-  gap: 9px;
+  gap: 8px;
   width: min(100%, var(--app-max));
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
   background: rgba(9, 14, 20, 0.95);
@@ -3263,12 +3267,12 @@ svg {
 .rest-timer {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
+  gap: 8px;
+  padding: 8px 12px;
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: 18px;
   background: rgba(20, 30, 42, 0.97);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-overlay);
   pointer-events: auto;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -3276,7 +3280,7 @@ svg {
 
 .rest-timer.is-done {
   border-color: var(--accent);
-  background: linear-gradient(120deg, rgba(var(--accent-rgb), 0.16), rgba(20, 30, 42, 0.98));
+  background: #22301f;
 }
 
 .rest-timer__ring {
@@ -3325,14 +3329,14 @@ svg {
 .rest-timer__label {
   overflow: hidden;
   color: var(--text-3);
-  font-size: 0.68rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .rest-timer__time {
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -3348,15 +3352,15 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1px;
+  gap: 4px;
   min-height: 34px;
-  padding: 4px 6px;
+  padding: 4px 8px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.045);
   color: var(--text-2);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -3387,14 +3391,14 @@ svg {
 
 .workout-empty h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 800;
 }
 
 .workout-empty p {
   margin: 0 0 8px;
   color: var(--text-2);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 /* ---------- Pausa y resumen de finalización ---------- */
@@ -3406,7 +3410,7 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
   background: rgba(4, 8, 12, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -3417,17 +3421,15 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   max-width: 400px;
-  padding: 26px 20px 20px;
+  padding: 24px 24px 24px;
   border: 1px solid var(--border-strong);
-  border-radius: 26px;
-  background:
-    radial-gradient(100% 100% at 50% 0%, rgba(var(--accent-rgb), 0.1), transparent 55%),
-    linear-gradient(170deg, #182330, #101821);
+  border-radius: 18px;
+  background: var(--surface-2);
   text-align: center;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--shadow-overlay);
 }
 
 .pause-card__icon {
@@ -3437,7 +3439,7 @@ svg {
   width: 58px;
   height: 58px;
   margin-bottom: 4px;
-  border-radius: 20px;
+  border-radius: 18px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -3453,9 +3455,9 @@ svg {
 }
 
 .pause-card__text {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: var(--text-2);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -3470,70 +3472,70 @@ svg {
 .pause-card__stats > div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 6px;
+  gap: 4px;
+  padding: 12px 8px;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.2);
 }
 
 .pause-card__stats strong {
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .pause-card__stats span {
   color: var(--text-3);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
 .pause-card .btn--block + .btn--block {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .pause-card__links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 16px;
-  margin-top: 6px;
+  gap: 8px 16px;
+  margin-top: 8px;
 }
 
 .finish-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .finish-summary > div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 11px 8px;
+  gap: 4px;
+  padding: 12px 8px;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 10px;
   background: rgba(0, 0, 0, 0.2);
   text-align: center;
 }
 
 .finish-summary strong {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .finish-summary strong small {
   color: var(--text-3);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .finish-summary span {
   color: var(--text-3);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -3588,7 +3590,7 @@ svg {
   }
 
   .bottom-nav {
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
 
   .stat-grid {
@@ -3613,15 +3615,15 @@ svg {
   }
 
   .hero-card__top {
-    padding: 20px 22px 0;
+    padding: 24px 24px 0;
   }
 
   .hero-card__body {
-    padding: 18px 22px 24px;
+    padding: 16px 24px 24px;
   }
 
   .routine-card {
-    padding: 20px;
+    padding: 24px;
   }
 
   .page--home .stat-grid {
@@ -3633,24 +3635,24 @@ svg {
   }
 
   .workout-main {
-    padding-inline: 22px;
+    padding-inline: 24px;
   }
 
   .workout-pills {
-    margin-inline: -22px;
-    padding-inline: 22px;
+    margin-inline: -24px;
+    padding-inline: 24px;
   }
 
   .workout-hero {
     grid-template-columns: 136px minmax(0, 1fr);
     gap: 16px;
-    padding: 14px;
+    padding: 16px;
   }
 
   .set-head,
   .set-row {
     grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1fr) 48px;
-    gap: 10px;
+    gap: 12px;
   }
 
   .sets-card {
@@ -3662,31 +3664,31 @@ svg {
   }
 
   .workout-footer {
-    padding-inline: 22px;
+    padding-inline: 24px;
   }
 
   .rest-dock {
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
 }
 
 @media (max-width: 374px) {
   .app-main {
-    padding-inline: 14px;
+    padding-inline: 16px;
   }
 
   .app-header {
-    padding-inline: 14px;
+    padding-inline: 16px;
   }
 
   .chip-scroll {
-    margin-inline: -14px;
-    padding-inline: 14px;
+    margin-inline: -16px;
+    padding-inline: 16px;
   }
 
   .workout-top__btn {
-    padding-inline: 9px;
-    font-size: 0.76rem;
+    padding-inline: 8px;
+    font-size: 0.875rem;
   }
 
   .workout-main {
@@ -3709,7 +3711,7 @@ svg {
   }
 
   .rest-timer {
-    gap: 6px;
+    gap: 8px;
     padding-inline: 8px;
   }
 
@@ -3720,7 +3722,7 @@ svg {
 
   .rest-chip {
     padding-inline: 4px;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 
   .routine-card__actions {
@@ -3750,18 +3752,18 @@ svg {
   align-items: flex-start;
   gap: 8px;
   margin: 0;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border: 1px solid rgba(var(--orange-rgb), 0.25);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(var(--orange-rgb), 0.08);
   color: var(--text-2);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .routine-hero__archived svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--orange);
 }
 
@@ -3777,30 +3779,30 @@ svg {
 .week-plan__row {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
+  gap: 4px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 18px;
   background: var(--surface);
 }
 
 .week-plan__row.is-training {
   border-color: rgba(var(--accent-rgb), 0.32);
-  background: linear-gradient(140deg, rgba(var(--accent-rgb), 0.12), var(--surface) 70%);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .week-plan__day {
   color: var(--text-3);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .week-plan__label {
   color: var(--text-2);
-  font-size: 0.86rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -3809,9 +3811,9 @@ svg {
 }
 
 .week-plan__note {
-  margin: 10px 2px 0;
+  margin: 12px 4px 0;
   color: var(--text-3);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -3826,7 +3828,7 @@ svg {
   flex: none;
   width: 42px;
   height: 42px;
-  border-radius: 13px;
+  border-radius: 10px;
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
@@ -3854,9 +3856,9 @@ svg {
 
 .profile-grid > div {
   min-width: 0;
-  padding: 11px 12px;
+  padding: 12px 12px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 18px;
   background: rgba(0, 0, 0, 0.16);
 }
 
@@ -3865,10 +3867,10 @@ svg {
 }
 
 .profile-grid dt {
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   color: var(--text-3);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -3876,15 +3878,15 @@ svg {
 .profile-grid dd {
   margin: 0;
   color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .profile-grid dd small {
   color: var(--text-3);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -3893,33 +3895,33 @@ svg {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px 16px;
-  padding: 14px;
+  gap: 12px 16px;
+  padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
   background: rgba(0, 0, 0, 0.18);
 }
 
 .weight-summary__label {
   display: block;
   color: var(--text-3);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .weight-summary__value {
   font-size: 2rem;
-  font-weight: 850;
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
 .weight-summary__value small {
   color: var(--text-3);
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .weight-summary__side {
@@ -3928,7 +3930,7 @@ svg {
   align-items: flex-start;
   gap: 4px;
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -3936,7 +3938,7 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
+  gap: 12px;
 }
 
 .weight-form .field {
@@ -3952,7 +3954,7 @@ svg {
 }
 
 .weight-list .section-label {
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .weight-row {
@@ -3960,23 +3962,23 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 2px;
+  padding: 8px 4px;
   border-top: 1px solid var(--border);
 }
 
 .weight-row > div {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
 }
 
 .weight-row strong {
-  font-size: 0.92rem;
+  font-size: 0.875rem;
 }
 
 .weight-row span {
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .profile-form-grid {
@@ -4009,7 +4011,7 @@ svg {
   gap: 8px;
   margin: 4px 0 0;
   color: var(--text-2);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 .profile-frequency p svg {
@@ -4049,7 +4051,7 @@ svg {
 
 .guide__art--photo .exercise-photo {
   aspect-ratio: 4 / 3;
-  border-radius: 21px;
+  border-radius: 18px;
 }
 
 .workout-hero__art .exercise-photo {
@@ -4105,7 +4107,7 @@ svg {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 12, 17, 0.05), rgba(8, 12, 17, 0.45));
+  background: rgba(8, 12, 17, 0.35);
 }
 
 .exercise-video__facade:hover img {
@@ -4126,12 +4128,11 @@ svg {
   background: var(--accent);
   color: var(--accent-ink);
   transform: translate(-50%, -50%);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   transition: transform 0.15s ease;
 }
 
 .exercise-video__play svg {
-  margin-left: 3px;
+  margin-left: 4px;
 }
 
 .exercise-video__facade:hover .exercise-video__play {
@@ -4141,21 +4142,21 @@ svg {
 .exercise-video__caption {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 
 .exercise-video__caption strong {
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .exercise-video__caption span,
 .exercise-video__note {
   color: var(--text-3);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 
 .exercise-video__note {

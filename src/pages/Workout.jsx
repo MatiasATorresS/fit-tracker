@@ -287,11 +287,11 @@ export default function Workout() {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <strong>{step.name}</strong>
-                        <span className="pill pill--soft" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>
+                        <span className="pill pill--soft" style={{ fontSize: '0.75rem', padding: '4px 8px' }}>
                           {step.duration}
                         </span>
                       </div>
-                      <p style={{ margin: '4px 0 0', fontSize: '0.84rem', opacity: 0.78, lineHeight: 1.4 }}>{step.detail}</p>
+                      <p style={{ margin: '4px 0 0', fontSize: '0.875rem', opacity: 0.78, lineHeight: 1.4 }}>{step.detail}</p>
                     </div>
                     <button
                       type="button"
@@ -310,9 +310,9 @@ export default function Workout() {
               })}
             </div>
 
-            <div className="sets-card__head" style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--border, rgba(255,255,255,0.08))' }}>
+            <div className="sets-card__head" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border, rgba(255,255,255,0.08))' }}>
               <div>
-                <h2 style={{ fontSize: '1.05rem' }}>Preparación específica</h2>
+                <h2 style={{ fontSize: '1.0625rem' }}>Preparación específica</h2>
                 <p>2–4 min · repeticiones de práctica (no cuentan como serie)</p>
               </div>
               <span className="pill pill--soft">
@@ -333,7 +333,7 @@ export default function Workout() {
                     <span className="set-row__num">{index + 1}</span>
                     <div>
                       <strong>{step.name}</strong>
-                      <p style={{ margin: '2px 0 0', fontSize: '0.84rem', opacity: 0.78 }}>{step.detail}</p>
+                      <p style={{ margin: '4px 0 0', fontSize: '0.875rem', opacity: 0.78 }}>{step.detail}</p>
                     </div>
                     <button
                       type="button"
