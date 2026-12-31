@@ -435,17 +435,25 @@ export default function Workout() {
                 {isBodyweight ? (
                   <span className="set-row__bodyweight">Corporal</span>
                 ) : (
-                  <NumberField
-                    value={set.weight}
-                    onChange={(value) => updateSet(currentIndex, setIndex, { weight: value })}
-                    step={0.5}
-                    min={0}
-                    max={maxWeight}
-                    decimals={1}
-                    label={`Peso de la serie ${setIndex + 1} en kilogramos`}
-                    disabled={set.done}
-                  />
+                  <>
+                    <span className="set-row__label set-row__label--weight" aria-hidden="true">
+                      Peso
+                    </span>
+                    <NumberField
+                      value={set.weight}
+                      onChange={(value) => updateSet(currentIndex, setIndex, { weight: value })}
+                      step={0.5}
+                      min={0}
+                      max={maxWeight}
+                      decimals={1}
+                      label={`Peso de la serie ${setIndex + 1} en kilogramos`}
+                      disabled={set.done}
+                    />
+                  </>
                 )}
+                <span className="set-row__label set-row__label--reps" aria-hidden="true">
+                  {unitLabel}
+                </span>
                 <NumberField
                   value={set.reps}
                   onChange={(value) => updateSet(currentIndex, setIndex, { reps: value })}

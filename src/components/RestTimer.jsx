@@ -44,10 +44,13 @@ export default function RestTimer({ rest, preferences, onAdjust, onSkip }) {
         </svg>
         {done && <Check size={20} strokeWidth={3} />}
       </div>
-      <div className="rest-timer__info" aria-live="polite">
+      <div className="rest-timer__info">
         <span className="rest-timer__label">{done ? 'Descanso terminado' : 'Descanso'}</span>
         <strong className="rest-timer__time">{done ? '¡Vamos!' : formatClock(remainingSec)}</strong>
       </div>
+      <span className="visually-hidden" role="status">
+        {done ? 'Descanso terminado' : ''}
+      </span>
       {done ? (
         <button type="button" className="btn btn--primary btn--sm rest-timer__continue" onClick={onSkip}>
           Continuar

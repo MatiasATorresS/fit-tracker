@@ -521,7 +521,7 @@ svg {
 
 .app-main {
   flex: 1;
-  padding: 0 18px calc(104px + env(safe-area-inset-bottom, 0px));
+  padding: 0 18px calc(6.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 .bottom-nav {
@@ -530,7 +530,7 @@ svg {
   left: 50%;
   z-index: var(--z-nav);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   width: min(100%, var(--app-max));
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
@@ -547,14 +547,22 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  min-width: 0;
   min-height: 54px;
+  padding-inline: 2px;
   border-radius: 18px;
   color: var(--text-3);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;
+  text-align: center;
   text-decoration: none;
   transition: color 0.15s ease, background 0.15s ease;
+}
+
+.bottom-nav__item span {
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .bottom-nav__item.is-active {
@@ -821,12 +829,12 @@ svg {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 28px;
-  height: 28px;
-  margin: -4px -4px -4px 4px;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text-3);
   cursor: pointer;
@@ -2307,6 +2315,10 @@ svg {
 }
 
 .session-exercise__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -13px;
   color: var(--text);
   font-size: 0.875rem;
   font-weight: 800;
@@ -3069,6 +3081,10 @@ svg {
   color: var(--accent);
 }
 
+.set-row__label {
+  display: none;
+}
+
 .set-row__bodyweight {
   grid-column: span 2;
   display: inline-flex;
@@ -3109,7 +3125,7 @@ svg {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 34px;
+  width: 44px;
   height: 100%;
   padding: 0;
   border: 0;
@@ -3353,7 +3369,7 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 34px;
+  min-height: 44px;
   padding: 4px 8px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -3575,6 +3591,61 @@ svg {
 
 /* ---------- Adaptación a pantallas ---------- */
 
+/* En móvil cada serie reparte etiqueta + campo en dos filas para que los steppers y el input midan al menos 44 px. */
+@media (max-width: 519px) {
+  .set-head {
+    display: none;
+  }
+
+  .set-row {
+    grid-template-columns: 20px 36px minmax(0, 1fr) 44px;
+    gap: 6px;
+  }
+
+  .set-row__num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .set-row__label {
+    display: flex;
+    align-items: center;
+    color: var(--text-3);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .set-row__label--weight {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .set-row__label--reps {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .set-row > .number-field {
+    grid-column: 3;
+  }
+
+  .set-row__bodyweight {
+    grid-column: 3;
+    grid-row: 1;
+    min-height: 44px;
+  }
+
+  .set-row > .set-check {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: end;
+    margin-left: 0;
+  }
+}
+
 @media (min-width: 520px) {
   .app-header {
     padding-inline: 24px;
@@ -3659,10 +3730,6 @@ svg {
     padding: 16px;
   }
 
-  .number-field__btn {
-    width: 40px;
-  }
-
   .workout-footer {
     padding-inline: 24px;
   }
@@ -3698,16 +3765,6 @@ svg {
   .workout-pills {
     margin-inline: -12px;
     padding-inline: 12px;
-  }
-
-  .set-head,
-  .set-row {
-    grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr) 44px;
-    gap: 4px;
-  }
-
-  .number-field__btn {
-    width: 26px;
   }
 
   .rest-timer {
