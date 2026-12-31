@@ -263,7 +263,7 @@ export default function Workout() {
             <div className="sets-card__head">
               <div>
                 <p className="eyebrow">Paso previo · 7–8 min</p>
-                <h2 id="warmup-title">Calentamiento</h2>
+                <h1 id="warmup-title">Calentamiento</h1>
                 <p>Sin discos ni mancuernas · prepárate sin cansarte</p>
               </div>
               <span className="pill pill--soft">

@@ -182,7 +182,9 @@ export default function Home() {
             </div>
             <span className="stat-card__label">Sesiones</span>
             <strong className="stat-card__value">{summary.totalSessions}</strong>
-            <span className="stat-card__hint">{summary.totalSessions === 0 ? 'Tu primera sesión cuenta' : `${summary.totalSets} series registradas`}</span>
+            <span className="stat-card__hint">
+              {summary.totalSessions === 0 ? 'Tu primera sesión cuenta' : summary.totalSets === 1 ? '1 serie registrada' : `${summary.totalSets} series registradas`}
+            </span>
           </div>
           <div className="stat-card">
             <div className="stat-card__icon">
@@ -293,7 +295,7 @@ export default function Home() {
                   <Link key={session.id} to={`/historial/${session.id}`} className="list-row">
                     <span className={`routine-dot routine-tone--${session.routineId}`}>{session.routineId}</span>
                     <div className="list-row__main">
-                      <strong>{routine ? `${routine.name} · ${routine.title}` : `Rutina ${session.routineId}`}</strong>
+                      <strong>{routine ? routine.name : `Rutina ${session.routineId}`}</strong>
                       <span>{formatDateLong(session.finishedAt)}</span>
                     </div>
                     <div className="list-row__side">

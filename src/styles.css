@@ -3015,6 +3015,7 @@ svg {
   padding: 0 4px;
 }
 
+.sets-card__head h1,
 .sets-card__head h2 {
   margin: 0 0 4px;
   font-size: 1.0625rem;
