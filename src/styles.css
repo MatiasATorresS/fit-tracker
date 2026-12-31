@@ -336,7 +336,6 @@ svg {
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .pill--soft {
@@ -580,6 +579,7 @@ svg {
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .page-heading__sub {
@@ -666,6 +666,7 @@ svg {
 .empty-state h2 {
   margin: 0;
   font-size: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .empty-state p {
@@ -875,9 +876,10 @@ svg {
   position: relative;
   z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 16px 16px 0;
 }
 
@@ -901,6 +903,7 @@ svg {
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 .hero-card__text {
@@ -1011,6 +1014,7 @@ svg {
   color: var(--text-3);
   font-size: 0.875rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .stat-card .progress-line {
@@ -1244,8 +1248,9 @@ svg {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 48px;
+  min-width: 48px;
   height: 48px;
+  padding: 0 8px;
   border-radius: 18px;
   background: rgba(var(--routine-rgb), 0.14);
   color: var(--routine-accent);
@@ -1272,6 +1277,7 @@ svg {
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .routine-card__title p {
@@ -3793,6 +3799,7 @@ svg {
 .week-plan__row {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 4px;
   padding: 12px 12px;
   border: 1px solid var(--border);
@@ -3816,6 +3823,7 @@ svg {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .week-plan__row.is-training .week-plan__label {
@@ -3877,6 +3885,7 @@ svg {
   color: var(--text-3);
   font-size: 0.75rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .profile-grid dd {
