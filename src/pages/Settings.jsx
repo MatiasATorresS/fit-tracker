@@ -390,7 +390,7 @@ export default function Settings() {
         </button>
       </section>
 
-      <p className="settings-version">Fit Tracker · Versión 1.0.0 · Hecha para entrenar en casa</p>
+      <p className="settings-version">Fit Tracker, versión 1.0.0. Hecha para entrenar en casa.</p>
 
       <Modal
         open={Boolean(pendingImport)}

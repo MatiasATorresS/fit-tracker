@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Calendar, ChevronRight, Clock, Dumbbell, ListChecks, Play, Repeat } from 'lucide-react'
+import { ArrowRight, Calendar, Clock, Dumbbell, ListChecks, Play, Repeat } from 'lucide-react'
 import { EXERCISE_MAP, MUSCLES } from '../data/exercises.js'
 import { ACTIVE_ROUTINES, WEEK_PLAN } from '../data/routines.js'
 import { useApp } from '../context/AppContext.jsx'
@@ -99,7 +99,6 @@ export default function Routines() {
               <div className="routine-card__actions">
                 <Link to={`/rutinas/${routine.id}`} className="btn btn--secondary">
                   Ver rutina
-                  <ChevronRight size={17} aria-hidden="true" />
                 </Link>
                 <button type="button" className="btn btn--primary" onClick={() => start(routine.id)}>
                   <Play size={17} fill="currentColor" aria-hidden="true" />

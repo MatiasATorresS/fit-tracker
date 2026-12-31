@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowRight,
   Calendar,
   CheckCircle2,
   ChevronRight,
@@ -107,7 +106,6 @@ export default function Home() {
             <div className="hero-card__actions">
               <Link to={`/rutinas/${nextRoutine.id}`} className="btn btn--primary btn--lg">
                 Ver {nextRoutine.name}
-                <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <button type="button" className="btn btn--ghost btn--lg" onClick={() => setSkipRestOpen(true)}>
                 Entrenar hoy igual
@@ -148,7 +146,6 @@ export default function Home() {
             </button>
             <Link to={`/rutinas/${nextRoutine.id}`} className="hero-card__link">
               Ver ejercicios de la rutina
-              <ChevronRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -158,7 +155,7 @@ export default function Home() {
         <div className="section__head">
           <h2 id="resumen-title">Tu progreso</h2>
           <Link to="/progreso" className="text-link">
-            Ver todo <ChevronRight size={15} aria-hidden="true" />
+            Ver todo
           </Link>
         </div>
         <div className="stat-grid">
@@ -204,7 +201,7 @@ export default function Home() {
         <div className="section__head">
           <h2 id="perfil-resumen-title">Tu perfil</h2>
           <Link to="/perfil" className="text-link">
-            Ver perfil <ChevronRight size={15} aria-hidden="true" />
+            Ver perfil
           </Link>
         </div>
         <Link to="/perfil" className="alt-card profile-link-card">
@@ -260,7 +257,7 @@ export default function Home() {
         <div className="section__head">
           <h2 id="semana-title">Tu semana</h2>
           <Link to={`/rutinas/${nextRoutine.id}`} className="text-link">
-            Ver {nextRoutine.name} <ChevronRight size={15} aria-hidden="true" />
+            Ver {nextRoutine.name}
           </Link>
         </div>
         <ul className="week-plan">
@@ -282,7 +279,7 @@ export default function Home() {
           <div className="section__head">
             <h2 id="ultimas-title">Últimas sesiones</h2>
             <Link to="/progreso" className="text-link">
-              Historial <ChevronRight size={15} aria-hidden="true" />
+              Historial
             </Link>
           </div>
           <div className="list-card">

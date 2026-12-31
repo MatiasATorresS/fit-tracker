@@ -482,10 +482,8 @@ svg {
   justify-content: space-between;
   gap: 12px;
   padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 12px;
-  background: rgba(8, 12, 17, 0.94);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .brand {
@@ -534,10 +532,8 @@ svg {
   gap: 4px;
   width: min(100%, var(--app-max));
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-  background: rgba(13, 19, 27, 0.93);
+  background: #0d131b;
   border-top: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   transform: translateX(-50%);
 }
 
@@ -2583,9 +2579,7 @@ svg {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(2, 5, 9, 0.72);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: #020509;
   animation: fade-in 0.16s ease;
 }
 
@@ -2716,10 +2710,8 @@ svg {
   align-items: center;
   gap: 8px;
   padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
-  background: rgba(8, 12, 17, 0.94);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .workout-top__btn {
@@ -3263,10 +3255,8 @@ svg {
   gap: 8px;
   width: min(100%, var(--app-max));
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: rgba(9, 14, 20, 0.95);
+  background: #090e14;
   border-top: 1px solid var(--border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transform: translateX(-50%);
 }
 
@@ -3288,11 +3278,9 @@ svg {
   padding: 8px 12px;
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: 18px;
-  background: rgba(20, 30, 42, 0.97);
+  background: #141e2a;
   box-shadow: var(--shadow-overlay);
   pointer-events: auto;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .rest-timer.is-done {
@@ -3428,9 +3416,7 @@ svg {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(4, 8, 12, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #04080c;
   animation: fade-in 0.18s ease;
 }
 

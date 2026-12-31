@@ -3,8 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   BookOpen,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Flag,
   Info,
@@ -521,13 +519,11 @@ export default function Workout() {
 
       <footer className="workout-footer">
         <button type="button" className="btn btn--secondary" disabled={currentIndex === 0} onClick={() => handleGoTo(currentIndex - 1)}>
-          <ChevronLeft size={18} aria-hidden="true" />
           Anterior
         </button>
         {currentIndex < exercises.length - 1 ? (
           <button type="button" className="btn btn--primary" onClick={() => handleGoTo(currentIndex + 1)}>
             Siguiente
-            <ChevronRight size={18} aria-hidden="true" />
           </button>
         ) : (
           <button
