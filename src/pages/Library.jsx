@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Dumbbell, Search, X } from 'lucide-react'
 import ExerciseImage from '../components/ExerciseImage.jsx'
 import { EQUIPMENT, EXERCISES, MUSCLES, MUSCLE_ORDER } from '../data/exercises.js'
@@ -7,11 +7,30 @@ import { getExerciseImage } from '../data/media.js'
 import { formatTarget } from '../lib/format.js'
 
 const EQUIPMENT_ORDER = ['dumbbells', 'barbell', 'kettlebell', 'bodyweight']
+const MUSCLE_KEYS = new Set(MUSCLE_ORDER)
+const EQUIPMENT_KEYS = new Set(EQUIPMENT_ORDER)
 
 export default function Library() {
-  const [query, setQuery] = useState('')
-  const [muscle, setMuscle] = useState('all')
-  const [equipment, setEquipment] = useState('all')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const query = searchParams.get('q') ?? ''
+  const muscleParam = searchParams.get('musculo')
+  const muscle = MUSCLE_KEYS.has(muscleParam) ? muscleParam : 'all'
+  const equipmentParam = searchParams.get('equipo')
+  const equipment = EQUIPMENT_KEYS.has(equipmentParam) ? equipmentParam : 'all'
+
+  function updateFilters(patch, options) {
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        for (const [key, value] of Object.entries(patch)) {
+          if (value === '' || value === 'all') next.delete(key)
+          else next.set(key, value)
+        }
+        return next
+      },
+      options
+    )
+  }
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase()
@@ -34,9 +53,7 @@ export default function Library() {
   const hasFilters = query.trim() !== '' || muscle !== 'all' || equipment !== 'all'
 
   function clearFilters() {
-    setQuery('')
-    setMuscle('all')
-    setEquipment('all')
+    updateFilters({ q: '', musculo: 'all', equipo: 'all' })
   }
 
   return (
@@ -54,12 +71,12 @@ export default function Library() {
         <input
           type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => updateFilters({ q: event.target.value }, { replace: true })}
           placeholder="Buscar ejercicio o músculo…"
           aria-label="Buscar ejercicio o músculo"
         />
         {query && (
-          <button type="button" className="search-box__clear" onClick={() => setQuery('')} aria-label="Limpiar búsqueda">
+          <button type="button" className="search-box__clear" onClick={() => updateFilters({ q: '' })} aria-label="Limpiar búsqueda">
             <X size={16} />
           </button>
         )}
@@ -68,7 +85,7 @@ export default function Library() {
       <div className="filter-group">
         <span className="filter-group__label">Equipo</span>
         <div className="chip-scroll" role="group" aria-label="Filtrar por equipo">
-          <button type="button" className={`filter-chip ${equipment === 'all' ? 'is-active' : ''}`} aria-pressed={equipment === 'all'} onClick={() => setEquipment('all')}>
+          <button type="button" className={`filter-chip ${equipment === 'all' ? 'is-active' : ''}`} aria-pressed={equipment === 'all'} onClick={() => updateFilters({ equipo: 'all' })}>
             Todos
           </button>
           {EQUIPMENT_ORDER.map((key) => (
@@ -77,7 +94,7 @@ export default function Library() {
               type="button"
               className={`filter-chip ${equipment === key ? 'is-active' : ''}`}
               aria-pressed={equipment === key}
-              onClick={() => setEquipment(key)}
+              onClick={() => updateFilters({ equipo: key })}
             >
               {key !== 'bodyweight' && <Dumbbell size={13} aria-hidden="true" />}
               {EQUIPMENT[key].label}
@@ -89,7 +106,7 @@ export default function Library() {
       <div className="filter-group">
         <span className="filter-group__label">Músculo</span>
         <div className="chip-scroll" role="group" aria-label="Filtrar por músculo">
-          <button type="button" className={`filter-chip ${muscle === 'all' ? 'is-active' : ''}`} aria-pressed={muscle === 'all'} onClick={() => setMuscle('all')}>
+          <button type="button" className={`filter-chip ${muscle === 'all' ? 'is-active' : ''}`} aria-pressed={muscle === 'all'} onClick={() => updateFilters({ musculo: 'all' })}>
             Todos
           </button>
           {MUSCLE_ORDER.map((key) => (
@@ -98,7 +115,7 @@ export default function Library() {
               type="button"
               className={`filter-chip ${muscle === key ? 'is-active' : ''}`}
               aria-pressed={muscle === key}
-              onClick={() => setMuscle(key)}
+              onClick={() => updateFilters({ musculo: key })}
             >
               {MUSCLES[key].short}
             </button>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   Award,
   BarChart3,
@@ -61,8 +61,19 @@ function chartValue(exercise, entry) {
 export default function Progress() {
   const { sessions, limits, activeSession, profile, weightLog, startSession, notify } = useApp()
   const navigate = useNavigate()
-  const [tab, setTab] = useState('resumen')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabParam = searchParams.get('tab')
+  const tab = TABS.some((item) => item.id === tabParam) ? tabParam : 'resumen'
   const [chartMetric, setChartMetric] = useState('sessions')
+
+  function setTab(id) {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      if (id === 'resumen') next.delete('tab')
+      else next.set('tab', id)
+      return next
+    })
+  }
   const [selectedExerciseId, setSelectedExerciseId] = useState(null)
   const mainRoutine = getRoutine(MAIN_ROUTINE_ID)
   const weightDelta = getWeightDelta(profile)
