@@ -184,7 +184,7 @@ export default function Progress() {
               </div>
               <span className="stat-card__label">Sesiones</span>
               <strong className="stat-card__value">{summary.totalSessions}</strong>
-              <span className="stat-card__hint">{summary.totalSets} series completadas</span>
+              <span className="stat-card__hint">{summary.totalSets} {summary.totalSets === 1 ? 'serie completada' : 'series completadas'}</span>
             </div>
             <div className="stat-card">
               <div className="stat-card__icon">
@@ -217,7 +217,9 @@ export default function Progress() {
               <div className="progress-line progress-line--sm" aria-hidden="true">
                 <span style={{ '--progress': Math.min(1, summary.week.count / summary.week.goal) }} />
               </div>
-              <span className="stat-card__hint">{summary.week.remaining === 0 ? '¡Meta completada!' : `Faltan ${summary.week.remaining} sesiones`}</span>
+              <span className="stat-card__hint">
+                {summary.week.remaining === 0 ? '¡Meta completada!' : summary.week.remaining === 1 ? 'Falta 1 sesión' : `Faltan ${summary.week.remaining} sesiones`}
+              </span>
             </div>
           </div>
 
@@ -263,7 +265,7 @@ export default function Progress() {
           <section className="section" aria-labelledby="records-title">
             <div className="section__head">
               <h2 id="records-title">Récords personales</h2>
-              <span className="section__hint">{records.length} ejercicios</span>
+              <span className="section__hint">{records.length} {records.length === 1 ? 'ejercicio' : 'ejercicios'}</span>
             </div>
             <div className="list-card">
               {records.map(({ exercise, record }) => (
@@ -320,7 +322,7 @@ export default function Progress() {
                 </div>
                 <div className="history-row__side">
                   <strong>{formatNumber(sessionVolume(session))} kg</strong>
-                  <span>{sessionSetCount(session)} series</span>
+                  <span>{sessionSetCount(session)} {sessionSetCount(session) === 1 ? 'serie' : 'series'}</span>
                 </div>
                 <ChevronRight size={17} aria-hidden="true" />
               </Link>

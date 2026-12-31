@@ -175,9 +175,7 @@ svg {
   color: var(--text-3);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
   line-height: 1.3;
-  text-transform: uppercase;
 }
 
 /* ---------- Botones y átomos ---------- */
@@ -639,8 +637,7 @@ svg {
   color: var(--text-3);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  line-height: 1.3;
 }
 
 .empty-state {
@@ -661,13 +658,7 @@ svg {
 
 .empty-state__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
   margin-bottom: 4px;
-  border-radius: 18px;
-  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -1491,12 +1482,13 @@ svg {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: transparent;
   color: var(--text-2);
   cursor: pointer;
 }
@@ -1510,10 +1502,8 @@ svg {
 
 .filter-group__label {
   color: var(--text-3);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .chip-scroll {
@@ -1838,23 +1828,16 @@ svg {
 
 .progress-card__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--accent-soft);
+  margin-top: 2px;
   color: var(--accent);
 }
 
 .progress-card__eyebrow {
   margin: 0 0 4px;
   color: var(--text-3);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .progress-card__head h3 {
@@ -2026,13 +2009,8 @@ svg {
 
 .panel-card__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--accent-soft);
+  margin-top: 2px;
   color: var(--accent);
 }
 
@@ -2179,13 +2157,7 @@ svg {
 
 .record-row__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -3034,9 +3006,7 @@ svg {
   color: var(--text-3);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .set-head span:first-child {
@@ -3839,8 +3809,6 @@ svg {
   color: var(--text-3);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .week-plan__label {
@@ -3867,13 +3835,7 @@ svg {
 
 .profile-link-card__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
 
@@ -3951,8 +3913,6 @@ svg {
   color: var(--text-3);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .weight-summary__value {

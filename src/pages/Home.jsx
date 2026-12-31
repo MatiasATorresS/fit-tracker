@@ -171,7 +171,9 @@ export default function Home() {
             <div className="progress-line progress-line--sm" aria-hidden="true">
               <span style={{ '--progress': weeklyPercent / 100 }} />
             </div>
-            <span className="stat-card__hint">{summary.week.remaining === 0 ? '¡Meta semanal completada!' : `Faltan ${summary.week.remaining} sesiones`}</span>
+            <span className="stat-card__hint">
+              {summary.week.remaining === 0 ? '¡Meta semanal completada!' : summary.week.remaining === 1 ? 'Falta 1 sesión' : `Faltan ${summary.week.remaining} sesiones`}
+            </span>
           </div>
           <div className="stat-card">
             <div className="stat-card__icon">
@@ -297,7 +299,7 @@ export default function Home() {
                     </div>
                     <div className="list-row__side">
                       <strong>{formatNumber(sessionVolume(session))} kg</strong>
-                      <span>{sessionSetCount(session)} series</span>
+                      <span>{sessionSetCount(session)} {sessionSetCount(session) === 1 ? 'serie' : 'series'}</span>
                     </div>
                     <ChevronRight size={17} className="list-row__chevron" aria-hidden="true" />
                   </Link>
