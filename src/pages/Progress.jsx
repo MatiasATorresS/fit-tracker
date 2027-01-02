@@ -1,18 +1,19 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {
-  Award,
   BarChart3,
   Calendar,
+  ChartColumn,
+  ChartLine,
   ChevronRight,
   Clock,
   Dumbbell,
   History,
+  Info,
   ListChecks,
   Play,
   Scale,
-  Target,
-  TrendingUp
+  Trophy
 } from 'lucide-react'
 import Modal from '../components/Modal.jsx'
 import { ProgressLineChart, WeeklyBarChart } from '../components/Charts.jsx'
@@ -108,7 +109,7 @@ export default function Progress() {
         </div>
         <div className="empty-state empty-state--card">
           <span className="empty-state__icon">
-            <TrendingUp size={26} aria-hidden="true" />
+            <ChartColumn size={26} aria-hidden="true" />
           </span>
           <h2>Aún no hay entrenamientos</h2>
           <p>
@@ -120,7 +121,7 @@ export default function Progress() {
           </button>
         </div>
         <div className="info-card">
-          <Target size={19} aria-hidden="true" />
+          <Info size={19} aria-hidden="true" />
           <div>
             <strong>¿Qué se guarda?</strong>
             <p>Las series que completes con su peso y repeticiones. Todo queda en este dispositivo y puedes exportarlo desde Ajustes.</p>
@@ -188,7 +189,7 @@ export default function Progress() {
             </div>
             <div className="stat-card">
               <div className="stat-card__icon">
-                <TrendingUp size={18} aria-hidden="true" />
+                <ChartColumn size={18} aria-hidden="true" />
               </div>
               <span className="stat-card__label">Volumen total</span>
               <strong className="stat-card__value">
@@ -271,7 +272,7 @@ export default function Progress() {
               {records.map(({ exercise, record }) => (
                 <div key={exercise.id} className="record-row">
                   <span className="record-row__icon">
-                    <Award size={18} aria-hidden="true" />
+                    <Trophy size={18} aria-hidden="true" />
                   </span>
                   <div className="record-row__main">
                     <strong>{exercise.name}</strong>
@@ -367,7 +368,7 @@ export default function Progress() {
               <div className={`progress-card progress-card--${selectedProgression.status}`}>
                 <div className="progress-card__head">
                   <span className="progress-card__icon">
-                    <TrendingUp size={17} aria-hidden="true" />
+                    <ChartLine size={17} aria-hidden="true" />
                   </span>
                   <div>
                     <p className="progress-card__eyebrow">Tu progresión</p>

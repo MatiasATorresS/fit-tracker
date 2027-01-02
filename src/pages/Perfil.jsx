@@ -26,7 +26,7 @@ function signedWeight(value) {
 }
 
 export default function Perfil() {
-  const { profile, weightLog, updateProfile, addWeightEntry, deleteWeightEntry, notify } = useApp()
+  const { profile, weightLog, updateProfile, addWeightEntry, deleteWeightEntry, restoreWeightEntry, notify } = useApp()
   const [form, setForm] = useState(() => profileToForm(profile))
   const [formError, setFormError] = useState('')
   const [weightInput, setWeightInput] = useState('')
@@ -226,7 +226,13 @@ export default function Perfil() {
                     aria-label={`Eliminar registro de ${formatWeight(entry.kg)} kg del ${formatShortDate(entry.date)}`}
                     onClick={() => {
                       deleteWeightEntry(entry.id)
-                      notify('Registro de peso eliminado.')
+                      notify('Registro de peso eliminado.', 'default', {
+                        label: 'Deshacer',
+                        onClick: () => {
+                          restoreWeightEntry(entry)
+                          notify('Registro de peso restaurado.', 'success')
+                        }
+                      })
                     }}
                   >
                     <Trash2 size={16} aria-hidden="true" />

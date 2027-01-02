@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { BarChart3, BookOpen, Dumbbell, Home, Settings, TriangleAlert } from 'lucide-react'
+import { BarChart3, BookOpen, Dumbbell, Home, Settings, TriangleAlert, X } from 'lucide-react'
+import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useApp } from '../context/AppContext.jsx'
 
 const NAV_ITEMS = [
@@ -13,6 +14,10 @@ const NAV_ITEMS = [
 export default function AppLayout() {
   const location = useLocation()
   const { storageError } = useApp()
+  const {
+    needRefresh: [needRefresh, setNeedRefresh],
+    updateServiceWorker
+  } = useRegisterSW()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -24,6 +29,22 @@ export default function AppLayout() {
         <div className="storage-banner" role="alert">
           <TriangleAlert size={16} aria-hidden="true" />
           <span>No se pudo guardar en este dispositivo. Revisa el espacio disponible o el modo privado.</span>
+        </div>
+      )}
+      {needRefresh && (
+        <div className="update-banner" role="status">
+          <span>Hay una versión nueva de Fit Tracker.</span>
+          <button type="button" className="update-banner__action" onClick={() => updateServiceWorker(true)}>
+            Actualizar
+          </button>
+          <button
+            type="button"
+            className="update-banner__close"
+            onClick={() => setNeedRefresh(false)}
+            aria-label="Recordar más tarde"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
         </div>
       )}
       <header className="app-header">

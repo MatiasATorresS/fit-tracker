@@ -34,10 +34,10 @@ export function AppProvider({ children }) {
 
   useEffect(() => () => clearTimeout(toastTimer.current), [])
 
-  const notify = useCallback((message, tone = 'default') => {
+  const notify = useCallback((message, tone = 'default', action = null) => {
     clearTimeout(toastTimer.current)
-    setToast({ id: Date.now(), message, tone })
-    toastTimer.current = setTimeout(() => setToast(null), 3200)
+    setToast({ id: Date.now(), message, tone, action })
+    toastTimer.current = setTimeout(() => setToast(null), action ? 7000 : 3200)
   }, [])
 
   const dismissToast = useCallback(() => {
@@ -298,6 +298,24 @@ export function AppProvider({ children }) {
     })
   }, [])
 
+  /** Reinserta un registro de peso eliminado (deshacer). */
+  const restoreWeightEntry = useCallback((entry) => {
+    setData((prev) => {
+      if (prev.weightLog.some((existing) => existing.id === entry.id)) return prev
+      const weightLog = [...prev.weightLog, entry].sort((a, b) => new Date(a.date) - new Date(b.date))
+      const last = weightLog[weightLog.length - 1] || null
+      return {
+        ...prev,
+        weightLog,
+        profile: {
+          ...prev.profile,
+          weightKg: last ? last.kg : prev.profile.initialWeightKg,
+          weightUpdatedAt: last ? last.date : null
+        }
+      }
+    })
+  }, [])
+
   const importData = useCallback((nextData) => {
     setData({ ...nextData, activeSession: null })
   }, [])
@@ -337,6 +355,7 @@ export function AppProvider({ children }) {
       updateProfile,
       addWeightEntry,
       deleteWeightEntry,
+      restoreWeightEntry,
       importData,
       resetData,
       maxSetsPerExercise: MAX_SETS_PER_EXERCISE
@@ -365,6 +384,7 @@ export function AppProvider({ children }) {
       updateProfile,
       addWeightEntry,
       deleteWeightEntry,
+      restoreWeightEntry,
       importData,
       resetData
     ]
