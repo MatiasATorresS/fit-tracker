@@ -1326,7 +1326,8 @@ svg {
 }
 
 .routine-card__letter--lg {
-  width: 58px;
+  min-width: 58px;
+  padding: 0 10px;
   height: 58px;
   border-radius: 18px;
   font-size: 1.5rem;
@@ -1372,8 +1373,10 @@ svg {
 
 .muscle-chip {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1423,11 +1426,16 @@ svg {
   gap: 16px;
 }
 
+.routine-hero__head > div {
+  min-width: 0;
+}
+
 .routine-hero__head h1 {
   margin: 0;
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .routine-hero__desc {
@@ -1466,12 +1474,30 @@ svg {
 
 .exercise-row__num {
   flex: none;
-  width: 26px;
+  min-width: 26px;
   color: var(--text-3);
   font-size: 0.875rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+
+.exercise-row__thumb {
+  flex: none;
+  overflow: hidden;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.exercise-row__thumb .exercise-art {
+  width: 100%;
+  height: 100%;
+}
+
+.exercise-row__thumb .exercise-photo {
+  object-position: center 35%;
 }
 
 .exercise-row__main {
@@ -1486,11 +1512,13 @@ svg {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .exercise-row__main > span {
   color: var(--text-3);
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
 .exercise-row__meta {
@@ -1733,6 +1761,7 @@ svg {
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .guide__summary {
@@ -1745,8 +1774,13 @@ svg {
 
 .guide__stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+.guide__stats strong,
+.guide__stats span {
+  overflow-wrap: anywhere;
 }
 
 .guide__stats > div {
@@ -4179,6 +4213,11 @@ svg {
   object-position: center 38%;
   opacity: 0.82;
   transition: opacity 0.15s ease, transform 0.25s ease;
+}
+
+.exercise-video__facade .exercise-art {
+  width: 100%;
+  height: 100%;
 }
 
 .exercise-video__facade::after {

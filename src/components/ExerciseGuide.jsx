@@ -19,14 +19,11 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
   const easier = exercise.easier ? getExercise(exercise.easier) : null
   const routinesWithExercise = ACTIVE_ROUTINES.filter((routine) => routine.exerciseIds.includes(exercise.id))
   const maxWeight = getMaxWeight(exercise, limits)
-  // Si la foto IA hace de portada del vídeo, arriba se muestra la ilustración
-  // para no repetir la misma imagen dos veces en la ficha.
-  const photoIsVideoPoster = Boolean(exercise.video && getExerciseImage(exercise.id))
 
   return (
     <div className="guide">
-      <div className={`guide__art ${getExerciseImage(exercise.id) && !photoIsVideoPoster ? 'guide__art--photo' : ''}`}>
-        {photoIsVideoPoster ? <ExerciseArt art={exercise.art} name={exercise.name} /> : <ExerciseImage exercise={exercise} />}
+      <div className={`guide__art ${getExerciseImage(exercise.id) ? 'guide__art--photo' : ''}`}>
+        <ExerciseImage exercise={exercise} />
       </div>
 
       <div className="guide__intro">
@@ -40,6 +37,15 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
         {!hideName && <h2 className="guide__name">{exercise.name}</h2>}
         <p className="guide__summary">{exercise.summary}</p>
       </div>
+
+      {exercise.video && (
+        <section className="guide__section" aria-labelledby="video-title">
+          <h3 id="video-title" className="section-label">
+            Vídeo demostrativo
+          </h3>
+          <ExerciseVideo exercise={exercise} poster={<ExerciseArt art={exercise.art} name={exercise.name} />} />
+        </section>
+      )}
 
       <div className="guide__stats">
         <div>
@@ -79,15 +85,6 @@ export default function ExerciseGuide({ exercise, onNavigate, hideName = false }
           </p>
         )}
       </section>
-
-      {exercise.video && (
-        <section className="guide__section" aria-labelledby="video-title">
-          <h3 id="video-title" className="section-label">
-            Vídeo demostrativo
-          </h3>
-          <ExerciseVideo exercise={exercise} />
-        </section>
-      )}
 
       <section className="guide__section" aria-labelledby="pasos-title">
         <h3 id="pasos-title" className="section-label">

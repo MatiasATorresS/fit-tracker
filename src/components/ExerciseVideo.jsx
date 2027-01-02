@@ -7,10 +7,10 @@ import { getExerciseImage } from '../data/media.js'
  * reproducir solo se muestra la imagen local como portada, sin contactar con
  * YouTube. Así la ficha sigue funcionando sin conexión.
  */
-export default function ExerciseVideo({ exercise }) {
+export default function ExerciseVideo({ exercise, poster = null, showNote = true }) {
   const [playing, setPlaying] = useState(false)
   const { youtubeId, title, channel } = exercise.video
-  const poster = getExerciseImage(exercise.id)
+  const imagePoster = getExerciseImage(exercise.id)
 
   return (
     <div className="exercise-video">
@@ -30,7 +30,7 @@ export default function ExerciseVideo({ exercise }) {
             onClick={() => setPlaying(true)}
             aria-label={`Reproducir vídeo: ${title} (${channel})`}
           >
-            {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+            {poster || (imagePoster && <img src={imagePoster} alt="" loading="lazy" decoding="async" />)}
             <span className="exercise-video__play" aria-hidden="true">
               <Play size={26} fill="currentColor" />
             </span>
@@ -41,9 +41,11 @@ export default function ExerciseVideo({ exercise }) {
         <strong>{title}</strong>
         <span>{channel} · YouTube</span>
       </p>
-      <p className="exercise-video__note">
-        El vídeo se carga desde YouTube solo al pulsar reproducir y necesita conexión a internet.
-      </p>
+      {showNote && (
+        <p className="exercise-video__note">
+          El vídeo se carga desde YouTube solo al pulsar reproducir y necesita conexión a internet.
+        </p>
+      )}
     </div>
   )
 }

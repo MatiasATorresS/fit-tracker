@@ -12,8 +12,10 @@ import {
   TrendingUp,
   X
 } from 'lucide-react'
+import ExerciseArt from '../components/ExerciseArt.jsx'
 import ExerciseImage from '../components/ExerciseImage.jsx'
 import ExerciseGuide from '../components/ExerciseGuide.jsx'
+import ExerciseVideo from '../components/ExerciseVideo.jsx'
 import Modal from '../components/Modal.jsx'
 import NumberField from '../components/NumberField.jsx'
 import RestTimer from '../components/RestTimer.jsx'
@@ -388,6 +390,20 @@ export default function Workout() {
             </button>
           </div>
         </section>
+
+        {exercise.video && (
+          <section aria-labelledby="workout-video-title">
+            <h2 id="workout-video-title" className="section-label">
+              Vídeo demostrativo
+            </h2>
+            <ExerciseVideo
+              key={exercise.id}
+              exercise={exercise}
+              poster={<ExerciseArt art={exercise.art} name={exercise.name} />}
+              showNote={false}
+            />
+          </section>
+        )}
 
         <div className={`coach-note coach-note--${progression.status}`}>
           <TrendingUp size={18} aria-hidden="true" />

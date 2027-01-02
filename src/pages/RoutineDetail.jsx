@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Clock, Dumbbell, Info, ListChecks, Play, Target } from 'lucide-react'
 import { EQUIPMENT, EXERCISE_MAP, MUSCLES } from '../data/exercises.js'
 import { getRoutine, PREP_STEPS, PROGRAM, SESSION_FLOW, WARMUP_STEPS } from '../data/routines.js'
+import ExerciseImage from '../components/ExerciseImage.jsx'
 import { useApp } from '../context/AppContext.jsx'
 import { formatRest, formatTarget } from '../lib/format.js'
 import { getProgramWeek } from '../lib/program.js'
@@ -98,6 +99,9 @@ export default function RoutineDetail() {
               <Link to={`/biblioteca/${exercise.id}`} className="exercise-row">
                 <span className="exercise-row__num" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="exercise-row__thumb" aria-hidden="true">
+                  <ExerciseImage exercise={exercise} />
                 </span>
                 <div className="exercise-row__main">
                   <strong>{exercise.name}</strong>
